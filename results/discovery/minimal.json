@@ -1,0 +1,36 @@
+{
+  "gemma-4-26b-a4b-it": {
+    "text": "OK",
+    "usage": {
+      "promptTokenCount": 8,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "retries": [],
+    "seconds": 7.934
+  },
+  "gemini-3.5-flash-lite": {
+    "text": "OK",
+    "usage": {
+      "promptTokenCount": 8,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "retries": [],
+    "seconds": 3.429
+  }
+}

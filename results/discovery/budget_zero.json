@@ -1,0 +1,10 @@
+{
+  "gemma-4-26b-a4b-it": {
+    "error": "HTTP 400",
+    "seconds": 0.184
+  },
+  "gemini-3.5-flash-lite": {
+    "error": "HTTP 400",
+    "seconds": 0.209
+  }
+}
