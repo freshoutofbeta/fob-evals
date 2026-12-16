@@ -26,6 +26,8 @@ def table(configs):
         counts = [r["passed"] for r in rows]
         spread = 100 * (max(counts) - min(counts)) / rows[0]["total"]
         check = "PASS" if spread <= 5 else "FAIL"
+        if len(rows) < 3:
+            check = "incomplete"
         yield (f"| {model} | {prompt} | {mean(rates):.2%} | {lo:.1%}–{hi:.1%} | "
                f"{spread:.1f} pp | {check} |")
 
@@ -50,7 +52,9 @@ def run_table(configs):
 
 
 if __name__ == "__main__":
-    matrix = json.loads(Path("results/matrix.json").read_text())
-    configs = groups(matrix)
+    configs = {}
+    for filename in ["matrix.json", "extra.json"]:
+        manifest = json.loads((Path("results") / filename).read_text())
+        configs.update(groups(manifest))
     for render in (table, field_table, run_table):
         print(*render(configs), sep="\n", end="\n\n")

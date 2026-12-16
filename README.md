@@ -16,7 +16,7 @@ needs a package download.
 ```sh
 python -m pip install pytest
 python -m pytest -q
-python -m evals.run_evals --replay results/20261216T155405276193Z-gemini-3.5-flash-lite-v2 --min-pass-rate 0.80
+python -m evals.run_evals --replay results/20261216T160036918957Z-gemini-3.5-flash-lite-v2 --min-pass-rate 0.80
 ```
 
 Replay reads the saved tickets and raw replies, runs today's grader and
@@ -101,7 +101,8 @@ models use temperature zero and minimal thinking.
 
 `--min-pass-rate` takes a fraction. Equality passes. Each repeated run must
 clear the threshold. See [the recorded terminal session](results/ci_gate_demo.txt)
-for both exits at the same threshold. [CI](.github/workflows/evals.yml)
+for both exits at the same threshold. The [first pair](results/ci_gate_with_timeouts.txt)
+also shows how timeouts affect the gate. [CI](.github/workflows/evals.yml)
 always runs the offline tests. It uses a live gate when the secret is
 available and replays a pinned run otherwise. Replay checks the grader.
 Testing a new prompt needs fresh model replies.
