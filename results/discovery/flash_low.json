@@ -1,0 +1,6 @@
+{
+  "gemini-3.8-flash": {
+    "error": "HTTP 429 after 8 attempts",
+    "seconds": 155.009
+  }
+}

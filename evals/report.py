@@ -1,7 +1,6 @@
 """Recompute every score from saved answers and frozen labels, offline."""
 import csv
 import json
-from pathlib import Path
 
 from .graders import FIELDS, diagnose, schema_errors
 
@@ -45,13 +44,17 @@ def evaluate(folder):
                    tokens=tokens, api_errors=sum("error" in r for r in raw),
                    missing_usage=sum("totalTokenCount" not in r["usage"] for r in raw),
                    fences=sum("inside_fence" in v for v in verdicts),
+                   fence_only=sum(v.get("fence_only", False) for v in verdicts),
                    retries=sum(len(r.get("retries", [])) for r in raw),
                    failed_ids=[v["id"] for v in verdicts if not v["passed"]])
     return summary, verdicts
 
 
 def differences(diffs):
-    return ", ".join(f"{f} {d['expected']!r} → {d['actual']!r}" for f, d in diffs.items())
+    return ", ".join(
+        f"{f} {json.dumps(d['expected'])} → {json.dumps(d['actual'])}"
+        for f, d in diffs.items()
+    )
 
 
 def render(s, verdicts):
@@ -62,6 +65,8 @@ def render(s, verdicts):
              f"{s['pass_rate']:.1%} | {s['seconds']:.3f} | {s['tokens']['totalTokenCount']} "
              f"| {s['api_errors']} |", "",
              " | ".join(f"{f} {p:.1%}" for f, p in s["field_accuracy"].items()), "",
+             f"Markdown fences broke {s['fences']} replies. In {s['fence_only']} "
+             "the wrapper was the only defect.", "",
              "## Failures (expected → actual)", ""]
     for v in verdicts:
         if v["passed"]:
@@ -76,9 +81,17 @@ def render(s, verdicts):
 
 
 def save(folder, summary, verdicts):
+    write_reports(folder, summary, verdicts)
+    append_history(folder, summary)
+
+
+def write_reports(folder, summary, verdicts):
     (folder / "verdicts.jsonl").write_text("".join(json.dumps(v) + "\n" for v in verdicts))
     (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     (folder / "summary.md").write_text(render(summary, verdicts), encoding="utf-8")
+
+
+def append_history(folder, summary):
     history = folder.parent / "history.csv"
     columns = "run_id,model,prompt,total,passed,pass_rate,seconds,api_errors".split(",")
     with history.open("a", newline="") as stream:

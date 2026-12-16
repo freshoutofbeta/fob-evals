@@ -102,4 +102,5 @@ def diagnose(text, expected):
     if len(lines) > 2 and lines[0].lower() in {"```json", "```"} and lines[-1] == "```":
         inner = grade("\n".join(lines[1:-1]), expected)
         result["inside_fence"] = inner["diffs"]
+        result["fence_only"] = inner["passed"]
     return result

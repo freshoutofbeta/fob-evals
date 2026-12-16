@@ -41,6 +41,7 @@
   "api_errors": 2,
   "missing_usage": 2,
   "fences": 21,
+  "fence_only": 10,
   "retries": 23,
   "failed_ids": [
     "track-mug",

@@ -39,14 +39,14 @@ def field_table(configs):
 
 
 def run_table(configs):
-    yield "| Model | Prompt | Run | Passed | Rate | Seconds | Tokens | Fenced | API errors |"
-    yield "|---|---|---:|---:|---:|---:|---:|---:|---:|"
+    yield "| Model | Prompt | Run | Passed | Rate | Seconds | Tokens | Fenced | Fence only | API errors |"
+    yield "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"
     for (model, prompt), rows in configs.items():
         for i, r in enumerate(rows, 1):
             link = f"[{i}](results/{r['run_id']}/summary.json)"
             yield (f"| {model} | {prompt} | {link} | {r['passed']}/{r['total']} | "
                    f"{r['pass_rate']:.1%} | {r['seconds']:.3f} | "
-                   f"{r['tokens']['totalTokenCount']} | {r['fences']} | {r['api_errors']} |")
+                   f"{r['tokens']['totalTokenCount']} | {r['fences']} | {r['fence_only']} | {r['api_errors']} |")
 
 
 if __name__ == "__main__":

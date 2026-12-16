@@ -76,3 +76,10 @@ def test_wrong_field_does_not_erase_correct_fields():
     result = check(intent="return")
     assert len(result["correct"]) == 5
     assert not result["passed"]
+
+
+def test_fence_only_is_diagnostic():
+    body = json.dumps(LABEL)
+    result = diagnose(f"```json\n{body}\n```", LABEL)
+    assert result["fence_only"] and not result["passed"]
+    assert not diagnose("```\n???\n```", LABEL)["fence_only"]

@@ -1,0 +1,16 @@
+{
+  "run_id": "20261216T155405276193Z-gemini-3.5-flash-lite-v2",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "v2",
+  "settings": {
+    "temperature": 0,
+    "thinkingConfig": {
+      "thinkingLevel": "MINIMAL"
+    }
+  },
+  "concurrency": 6,
+  "interval": 2.1,
+  "started": "2026-12-16T15:54:05.276182+00:00",
+  "ended": "2026-12-16T15:57:06.268840+00:00",
+  "seconds": 180.993
+}

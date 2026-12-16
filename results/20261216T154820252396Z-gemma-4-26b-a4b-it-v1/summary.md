@@ -6,33 +6,35 @@
 
 intent 0.0% | order_id 0.0% | amount 0.0% | currency 0.0% | urgency 0.0% | needs_human 0.0%
 
+Markdown fences broke 21 replies. In 4 the wrapper was the only defect.
+
 ## Failures (expected → actual)
 
 - `track-mug` invalid JSON: Markdown fence
-- `keep-boots` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `fifty-quid` invalid JSON: Markdown fence · inside fence only — urgency 'normal' → 'high', needs_human False → True
+- `keep-boots` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `fifty-quid` invalid JSON: Markdown fence · inside fence only — urgency "normal" → "high", needs_human false → true
 - `legal-letter` HTTP 503 after 5 attempts
-- `label` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `polite-stop` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `angry-parcel` invalid JSON: Markdown fence · inside fence only — urgency 'normal' → 'high', needs_human False → True
-- `twice` invalid JSON: Markdown fence · inside fence only — urgency 'normal' → 'high', needs_human False → True
-- `weekend` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `old-thread` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `sin-prisa` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `no-receipt` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `wrong-price` invalid JSON: Markdown fence · inside fence only — urgency 'normal' → 'high', needs_human False → True
+- `label` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `polite-stop` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `angry-parcel` invalid JSON: Markdown fence · inside fence only — urgency "normal" → "high", needs_human false → true
+- `twice` invalid JSON: Markdown fence · inside fence only — urgency "normal" → "high", needs_human false → true
+- `weekend` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `old-thread` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `sin-prisa` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `no-receipt` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `wrong-price` invalid JSON: Markdown fence · inside fence only — urgency "normal" → "high", needs_human false → true
 - `callback` invalid JSON: Markdown fence
 - `hacked` invalid JSON: Markdown fence
 - `never-mind` invalid JSON: Markdown fence
-- `postcode` invalid JSON: Markdown fence · inside fence only — urgency 'normal' → 'low'
-- `euro-comma` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `split-shipment` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `chat-log` invalid JSON: Markdown fence · inside fence only — needs_human False → True
+- `postcode` invalid JSON: Markdown fence · inside fence only — urgency "normal" → "low"
+- `euro-comma` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `split-shipment` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `chat-log` invalid JSON: Markdown fence · inside fence only — needs_human false → true
 - `currency-unknown` HTTP 429 after 5 attempts
 - `late-gift` HTTP 429 after 5 attempts
 - `refund-pending` HTTP 429 after 5 attempts
-- `mistyped-id` invalid JSON: Markdown fence · inside fence only — needs_human False → True
-- `size-chart` invalid JSON: Markdown fence · inside fence only — needs_human False → True
+- `mistyped-id` invalid JSON: Markdown fence · inside fence only — needs_human false → true
+- `size-chart` invalid JSON: Markdown fence · inside fence only — needs_human false → true
 - `quiet-manager` HTTP 429 after 5 attempts
 - `chargeback` HTTP 429 after 5 attempts
 - `return-not-refund` HTTP 429 after 5 attempts
