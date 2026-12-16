@@ -4,3 +4,4 @@ run_id,model,prompt,total,passed,pass_rate,seconds,api_errors
 20261216T155117792591Z-gemini-3.5-flash-lite-v1,gemini-3.5-flash-lite,v1,40,0,0.0,167.479,1
 20261216T155117791979Z-gemma-4-26b-a4b-it-v1,gemma-4-26b-a4b-it,v1,40,0,0.0,283.704,4
 20261216T155405276193Z-gemini-3.5-flash-lite-v2,gemini-3.5-flash-lite,v2,40,34,0.85,180.993,1
+20261216T155601500180Z-gemma-4-26b-a4b-it-v2,gemma-4-26b-a4b-it,v2,40,34,0.85,221.486,3

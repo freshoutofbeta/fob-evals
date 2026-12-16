@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 TEMPERATURE = 0
+MAX_ATTEMPTS = 8
 
 
 def request(suffix, payload=None):
@@ -16,7 +17,7 @@ def request(suffix, payload=None):
                "x-goog-api-key": os.environ["GEMINI_API_KEY"]}
     req = Request(BASE + suffix, data, headers)
     retries = []
-    for attempt in range(8):
+    for attempt in range(MAX_ATTEMPTS):
         try:
             with urlopen(req, timeout=30) as response:
                 return json.load(response), retries
@@ -26,7 +27,7 @@ def request(suffix, payload=None):
                 raise RuntimeError(reason) from None
         except (URLError, TimeoutError, ConnectionError) as exc:
             reason = type(exc).__name__
-        if attempt == 7:
+        if attempt + 1 == MAX_ATTEMPTS:
             raise RuntimeError(f"{reason} after {attempt + 1} attempts")
         delay = min(2 ** attempt, 30) + random.random()
         retries.append({"error": reason, "backoff_s": round(delay, 3)})

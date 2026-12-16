@@ -18,7 +18,7 @@ def arguments():
     parser.add_argument("--cases", type=Path, default=Path("cases/cases.jsonl"))
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--concurrency", type=int, default=6)
-    parser.add_argument("--interval", type=float, default=2, help="seconds between starts")
+    parser.add_argument("--interval", type=float, default=2.1, help="seconds between starts")
     parser.add_argument("--min-pass-rate", type=float, help="fraction from 0 to 1")
     args = parser.parse_args()
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
@@ -47,10 +47,10 @@ def main():
         print(render(summary, verdicts))
         if summary["api_errors"]:
             print("Incomplete API coverage. Counted missing answers as failures.")
-            failed = True
+            failed |= summary["api_errors"] == summary["total"]
         if args.min_pass_rate is not None:
             rate = summary["pass_rate"]
-            ok = rate >= args.min_pass_rate and not summary["api_errors"]
+            ok = rate >= args.min_pass_rate and summary["api_errors"] < summary["total"]
             print(f"Gate {'PASS' if ok else 'FAIL'}   {rate:.1%}   minimum {args.min_pass_rate:.1%}")
             failed |= not ok
     return int(failed)

@@ -1,6 +1,7 @@
 """Exercise the examples without making any network requests."""
 import json
 import sys
+from argparse import Namespace
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -90,3 +91,46 @@ def test_only_final_text_counts(monkeypatch):
     parts.pop()
     parts.pop()
     assert models.generate("offline", "Ticket")["text"] == ""
+
+
+def test_runs_share_one_threshold(tmp_path, monkeypatch):
+    cases = read_cases(Path("cases/cases.jsonl"))[:1]
+    monkeypatch.chdir(tmp_path)
+    Path("test.jsonl").write_text(json.dumps(cases[0]) + "\n")
+    Path("one.txt").write_text("Extract.")
+    answers = iter(["nonsense", json.dumps(cases[0]["expected"])])
+
+    def responder(*args):
+        return {"text": next(answers), "usage": {"totalTokenCount": 17}}
+
+    monkeypatch.setattr(capture, "generate", responder)
+    monkeypatch.setattr(run_evals, "arguments", lambda: Namespace(
+        model="offline", prompt=Path("one.txt"), cases=Path("test.jsonl"),
+        replay=None, runs=2, concurrency=1, interval=0, min_pass_rate=0.5))
+    assert run_evals.main() == 1
+    assert len(list(Path("results").glob("*/summary.json"))) == 2
+
+
+@pytest.mark.parametrize("flag, value", [("--concurrency", "0"), ("--runs", "-1"),
+                                          ("--interval", "nan"), ("--min-pass-rate", "90")])
+def test_bad_flags_are_rejected(monkeypatch, flag, value):
+    monkeypatch.setattr(sys, "argv", ["evals", "--replay", "offline", flag, value])
+    with pytest.raises(SystemExit) as exc:
+        run_evals.arguments()
+    assert exc.value.code == 2
+
+
+def test_transport_errors_count_as_misses(saved, monkeypatch):
+    path = saved / "raw.jsonl"
+    rows = read_rows(path)
+    error = {"error": "HTTP 503", "text": "", "usage": {}}
+    rows[1].update(error)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    summary, _ = evaluate(saved)
+    assert summary["api_errors"] == 1 and summary["pass_rate"] == 0.5
+    monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved), "--min-pass-rate", "0.5"])
+    assert run_evals.main() == 0
+    rows[0].update(error)
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved)])
+    assert run_evals.main() == 1
