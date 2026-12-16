@@ -36,7 +36,7 @@ def request(suffix, payload=None):
 
 def generation_config(model):
     config = {"temperature": TEMPERATURE}
-    if model in {"gemma-4-26b-a4b-it", "gemini-3.5-flash-lite"}:
+    if model in {"gemma-4-26b-a4b-it", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}:
         config["thinkingConfig"] = {"thinkingLevel": "MINIMAL"}
     return config
 

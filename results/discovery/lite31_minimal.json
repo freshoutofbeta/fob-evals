@@ -1,0 +1,19 @@
+{
+  "gemini-3.1-flash-lite": {
+    "text": "OK",
+    "usage": {
+      "promptTokenCount": 8,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "retries": [],
+    "seconds": 2.662
+  }
+}
