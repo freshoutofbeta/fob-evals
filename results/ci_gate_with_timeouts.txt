@@ -79,4 +79,3 @@ Markdown fences broke 0 replies. In 0 the wrapper was the only defect.
 Incomplete API coverage. Counted missing answers as failures.
 Gate PASS   85.0%   minimum 80.0%
 exit code 0
-

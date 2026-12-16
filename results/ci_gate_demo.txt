@@ -74,4 +74,3 @@ Markdown fences broke 0 replies. In 0 the wrapper was the only defect.
 
 Gate PASS   82.5%   minimum 80.0%
 exit code 0
-

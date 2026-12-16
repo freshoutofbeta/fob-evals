@@ -95,7 +95,7 @@ def append_history(folder, summary):
     history = folder.parent / "history.csv"
     columns = "run_id,model,prompt,total,passed,pass_rate,seconds,api_errors".split(",")
     with history.open("a", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
         if stream.tell() == 0:
             writer.writeheader()
         writer.writerow(summary)
