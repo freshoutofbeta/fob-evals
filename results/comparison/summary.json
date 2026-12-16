@@ -1,0 +1,200 @@
+{
+  "configs": {
+    "gemini-3.5-flash-lite/v1": {
+      "runs": 3,
+      "passed": [
+        0,
+        4,
+        2
+      ],
+      "mean_percent": 5.0,
+      "spread_pp": 10.0,
+      "api_errors": 1
+    },
+    "gemini-3.5-flash-lite/v2": {
+      "runs": 3,
+      "passed": [
+        34,
+        33,
+        32
+      ],
+      "mean_percent": 82.5,
+      "spread_pp": 5.0,
+      "api_errors": 1
+    },
+    "gemma-4-26b-a4b-it/v1": {
+      "runs": 3,
+      "passed": [
+        0,
+        0,
+        0
+      ],
+      "mean_percent": 0.0,
+      "spread_pp": 0.0,
+      "api_errors": 10
+    },
+    "gemma-4-26b-a4b-it/v2": {
+      "runs": 3,
+      "passed": [
+        34,
+        34,
+        36
+      ],
+      "mean_percent": 86.666667,
+      "spread_pp": 5.0,
+      "api_errors": 7
+    },
+    "gemini-3.1-flash-lite/v1": {
+      "runs": 3,
+      "passed": [
+        0,
+        0,
+        0
+      ],
+      "mean_percent": 0.0,
+      "spread_pp": 0.0,
+      "api_errors": 0
+    },
+    "gemini-3.1-flash-lite/v2": {
+      "runs": 3,
+      "passed": [
+        34,
+        34,
+        34
+      ],
+      "mean_percent": 85.0,
+      "spread_pp": 0.0,
+      "api_errors": 0
+    }
+  },
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemma-4-26b-a4b-it",
+    "gemini-3.1-flash-lite"
+  ],
+  "v2_minus_v1_pp": {
+    "gemini-3.5-flash-lite": 77.5,
+    "gemma-4-26b-a4b-it": 86.666667,
+    "gemini-3.1-flash-lite": 85.0
+  },
+  "model_gap_primary_pp": {
+    "v1": 5.0,
+    "v2": 4.166667
+  },
+  "model_gap_all_pp": {
+    "v1": 5.0,
+    "v2": 4.166667
+  },
+  "paired_changes": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "pair": 1,
+      "from_run": "20261216T155117792591Z-gemini-3.5-flash-lite-v1",
+      "to_run": "20261216T155405276193Z-gemini-3.5-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "pair": 2,
+      "from_run": "20261216T155706272494Z-gemini-3.5-flash-lite-v1",
+      "to_run": "20261216T160036918957Z-gemini-3.5-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "split-shipment",
+        "drop-off",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "pair": 3,
+      "from_run": "20261216T160317869234Z-gemini-3.5-flash-lite-v1",
+      "to_run": "20261216T160506673849Z-gemini-3.5-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "split-shipment",
+        "drop-off",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "pair": 1,
+      "from_run": "20261216T155117791979Z-gemma-4-26b-a4b-it-v1",
+      "to_run": "20261216T155601500180Z-gemma-4-26b-a4b-it-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "never-mind"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "pair": 2,
+      "from_run": "20261216T155942991138Z-gemma-4-26b-a4b-it-v1",
+      "to_run": "20261216T160253415607Z-gemma-4-26b-a4b-it-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "never-mind"
+      ]
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "pair": 3,
+      "from_run": "20261216T160654517367Z-gemma-4-26b-a4b-it-v1",
+      "to_run": "20261216T161142280699Z-gemma-4-26b-a4b-it-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "never-mind"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "pair": 1,
+      "from_run": "20261216T160036704506Z-gemini-3.1-flash-lite-v1",
+      "to_run": "20261216T160337568787Z-gemini-3.1-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "pair": 2,
+      "from_run": "20261216T160547116341Z-gemini-3.1-flash-lite-v1",
+      "to_run": "20261216T160747658341Z-gemini-3.1-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "pair": 3,
+      "from_run": "20261216T160953247018Z-gemini-3.1-flash-lite-v1",
+      "to_run": "20261216T161138757726Z-gemini-3.1-flash-lite-v2",
+      "new_failures": [],
+      "v1_fence_only_to_v2_field_error": [
+        "hacked",
+        "slow-dispute"
+      ]
+    }
+  ],
+  "api_errors": 19,
+  "total_attempted_cases": 720,
+  "total_tokens": 175605,
+  "fastest_seconds": 105.506,
+  "fastest_complete_seconds": 105.506,
+  "started": "2026-12-16T15:51:17.787985+00:00",
+  "ended": "2026-12-16T16:14:53.533529+00:00",
+  "matrix_seconds": 1415.746,
+  "extra_seconds": 824.07,
+  "elapsed_seconds": 1415.746
+}
