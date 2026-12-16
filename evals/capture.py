@@ -4,6 +4,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Lock
 
 from .models import generate, generation_config
 
@@ -12,7 +13,7 @@ def stamp():
     return datetime.now(timezone.utc).isoformat()
 
 
-def capture(model, prompt, cases, concurrency):
+def capture(model, prompt, cases, concurrency, interval=0):
     started = stamp()
     clock = time.perf_counter()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -25,7 +26,15 @@ def capture(model, prompt, cases, concurrency):
         encoding="utf-8",
     )
 
+    # Limit the rate of new calls even when the previous requests finish early.
+    lock = Lock()
+    next_start = clock
+
     def ask(case):
+        nonlocal next_start
+        with lock:
+            time.sleep(max(0, next_start - time.perf_counter()))
+            next_start = time.perf_counter() + interval
         start = time.perf_counter()
         try:
             answer = generate(model, instruction + "\n\nTicket:\n" + case["input"])
@@ -41,6 +50,6 @@ def capture(model, prompt, cases, concurrency):
                 log.flush()
     info = dict(run_id=folder.name, model=model, prompt=prompt.stem,
                 settings=generation_config(model), concurrency=concurrency,
-                started=started, ended=stamp(), seconds=round(time.perf_counter() - clock, 3))
+                interval=interval, started=started, ended=stamp(), seconds=round(time.perf_counter() - clock, 3))
     (folder / "run.json").write_text(json.dumps(info, indent=2) + "\n")
     return folder

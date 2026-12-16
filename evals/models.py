@@ -16,7 +16,7 @@ def request(suffix, payload=None):
                "x-goog-api-key": os.environ["GEMINI_API_KEY"]}
     req = Request(BASE + suffix, data, headers)
     retries = []
-    for attempt in range(5):
+    for attempt in range(8):
         try:
             with urlopen(req, timeout=30) as response:
                 return json.load(response), retries
@@ -26,9 +26,9 @@ def request(suffix, payload=None):
                 raise RuntimeError(reason) from None
         except (URLError, TimeoutError, ConnectionError) as exc:
             reason = type(exc).__name__
-        if attempt == 4:
+        if attempt == 7:
             raise RuntimeError(f"{reason} after {attempt + 1} attempts")
-        delay = 2 ** attempt + random.random()
+        delay = min(2 ** attempt, 30) + random.random()
         retries.append({"error": reason, "backoff_s": round(delay, 3)})
         time.sleep(delay)
 
