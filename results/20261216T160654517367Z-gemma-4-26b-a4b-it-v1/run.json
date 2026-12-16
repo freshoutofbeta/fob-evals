@@ -1,0 +1,16 @@
+{
+  "run_id": "20261216T160654517367Z-gemma-4-26b-a4b-it-v1",
+  "model": "gemma-4-26b-a4b-it",
+  "prompt": "v1",
+  "settings": {
+    "temperature": 0,
+    "thinkingConfig": {
+      "thinkingLevel": "MINIMAL"
+    }
+  },
+  "concurrency": 6,
+  "interval": 2.1,
+  "started": "2026-12-16T16:06:54.517354+00:00",
+  "ended": "2026-12-16T16:11:42.277140+00:00",
+  "seconds": 287.76
+}
