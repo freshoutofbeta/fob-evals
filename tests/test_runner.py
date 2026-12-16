@@ -134,3 +134,26 @@ def test_transport_errors_count_as_misses(saved, monkeypatch):
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved)])
     assert run_evals.main() == 1
+
+
+def test_throttling_respects_quota_hint(monkeypatch):
+    from io import BytesIO
+
+    replies = iter([429, 200])
+    sleeps = []
+
+    def respond(request, timeout):
+        if next(replies) == 429:
+            body = BytesIO(b'{"retryDelay": "12s"}')
+            raise HTTPError("offline", 429, "", {}, body)
+        return BytesIO(b"{}")
+
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(models, "urlopen", respond)
+    monkeypatch.setattr(models.time, "sleep", sleeps.append)
+    _, retries = models.request("/local")
+    assert len(sleeps) == 1 and 12 <= sleeps[0] < 13
+    assert retries == [{"error": "HTTP 429", "backoff_s": round(sleeps[0], 3)}]
+    assert models.retry_seconds(BytesIO(b"Please retry in 3.1s")) == 3.1
+    assert models.retry_seconds(BytesIO(b"retry in 900s")) == 60
+    assert models.retry_seconds(BytesIO(b"retry later")) == 0
