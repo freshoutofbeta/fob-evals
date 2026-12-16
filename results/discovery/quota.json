@@ -1,0 +1,30 @@
+{
+  "gemma-4-26b-a4b-it": {
+    "status": 429,
+    "type": "RESOURCE_EXHAUSTED",
+    "quota": [
+      [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+        "30"
+      ]
+    ],
+    "delay": [
+      "1s"
+    ]
+  },
+  "gemini-3.5-flash-lite": {
+    "status": 200,
+    "usage": {
+      "promptTokenCount": 8,
+      "candidatesTokenCount": 1,
+      "totalTokenCount": 9,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 8
+        }
+      ],
+      "serviceTier": "standard"
+    }
+  }
+}
