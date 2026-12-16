@@ -22,7 +22,8 @@ python -m evals.run_evals --replay results/20261216T160036918957Z-gemini-3.5-fla
 Replay reads the saved tickets and raw replies, runs today's grader and
 prints the score, field accuracy and failure list. It leaves the original
 reports and [history](results/history.csv) untouched. The time and tokens
-are from the live capture.
+are from the live capture. You should see [33 of 40 tickets pass](results/20261216T160036918957Z-gemini-3.5-flash-lite-v2/summary.json)
+and a successful gate at 80%.
 
 ## Run your first live eval
 
@@ -79,8 +80,8 @@ asks for a refund and gives no deadline.
 A case needs every field and every rule to pass. Field accuracy shows
 which values matched across **all** tickets. An unreadable reply gets no
 field credit. The report can still show differences inside a Markdown
-fence as a diagnostic. Missing API replies count as failed cases. The gate uses the resulting
-rate, so a run with some API errors can still clear a low enough threshold.
+fence as a diagnostic. Missing API replies count as failed cases. The gate uses
+the resulting rate, so a run with some API errors can still clear a low enough threshold.
 A total API outage always fails.
 
 ## Compare and gate
@@ -96,8 +97,9 @@ python -m evals.run_evals --model gemma-4-26b-a4b-it --prompt prompts/v1.txt \
 
 `--concurrency` caps simultaneous requests. `--interval` spaces new starts
 in seconds. The client retries transient errors with exponential backoff
-and jitter. Increase the interval if you hit rate limits. The recorded
-models use temperature zero and minimal thinking.
+and jitter. Increase the interval if you hit rate limits. The
+[recorded models](results/discovery/README.md) use temperature zero and
+minimal thinking.
 
 `--min-pass-rate` takes a fraction. Equality passes. Each repeated run must
 clear the threshold. See [the recorded terminal session](results/ci_gate_demo.txt)
@@ -114,7 +116,9 @@ Testing a new prompt needs fresh model replies.
    `--cases`.
 2. Change `FIELDS`, `ENUMS`, `schema_errors` and `matches` in
    [graders.py](evals/graders.py). Test one wrong value at a time in
-   [test_graders.py](tests/test_graders.py).
+   [test_graders.py](tests/test_graders.py). The archived-run tests check
+   the original contract. Keep that grader for historical comparisons or
+   update those tests alongside a deliberate contract change.
 3. Replace the prompt and, for another provider, the adapter in
    [models.py](evals/models.py). Run a baseline. Add synthetic versions
    of observed failures, then compare both prompts on the expanded suite.
