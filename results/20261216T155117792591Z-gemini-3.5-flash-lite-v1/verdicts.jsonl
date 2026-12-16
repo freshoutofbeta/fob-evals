@@ -1,0 +1,40 @@
+{"id": "track-mug", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "keep-boots", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "fifty-quid", "passed": false, "errors": ["TimeoutError after 8 attempts"], "correct": [], "diffs": {}}
+{"id": "legal-letter", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"urgency": {"expected": "normal", "actual": "high"}}}
+{"id": "label", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "polite-stop", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "angry-parcel", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"urgency": {"expected": "normal", "actual": "high"}, "needs_human": {"expected": false, "actual": true}}}
+{"id": "twice", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "weekend", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"intent": {"expected": "other", "actual": "shipping_status"}}}
+{"id": "old-thread", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "sin-prisa", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "no-receipt", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "wrong-price", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "callback", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "hacked", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "never-mind", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "postcode", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"intent": {"expected": "other", "actual": "shipping_status"}}}
+{"id": "euro-comma", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "split-shipment", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "chat-log", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "currency-unknown", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"currency": {"expected": null, "actual": "EUR"}, "needs_human": {"expected": false, "actual": true}}}
+{"id": "late-gift", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "refund-pending", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "mistyped-id", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "size-chart", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "quiet-manager", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"order_id": {"expected": "FOB-40486", "actual": null}}}
+{"id": "chargeback", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"urgency": {"expected": "normal", "actual": "high"}}}
+{"id": "return-not-refund", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"order_id": {"expected": "FOB-95142", "actual": null}, "needs_human": {"expected": false, "actual": true}}}
+{"id": "card-screenshot", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "store-credit", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "courier-locker", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"intent": {"expected": "other", "actual": "shipping_status"}, "urgency": {"expected": "normal", "actual": "low"}}}
+{"id": "shipping-zone", "passed": false, "errors": [], "correct": ["order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {"intent": {"expected": "other", "actual": "shipping_status"}}}
+{"id": "seam-photo", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"intent": {"expected": "other", "actual": "return"}, "order_id": {"expected": "FOB-16009", "actual": null}}}
+{"id": "drop-off", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "all-caps", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"urgency": {"expected": "normal", "actual": "high"}, "needs_human": {"expected": false, "actual": true}}}
+{"id": "slow-dispute", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {}}
+{"id": "legal-refund", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"urgency": {"expected": "normal", "actual": "high"}}}
+{"id": "cutoff", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "guest-checkout", "passed": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency"], "diffs": {"needs_human": {"expected": false, "actual": true}}}
+{"id": "receipt-math", "passed": false, "errors": ["invalid JSON: Markdown fence"], "correct": [], "diffs": {}, "inside_fence": {"needs_human": {"expected": false, "actual": true}}}
