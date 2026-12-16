@@ -1,0 +1,3 @@
+run_id,model,prompt,total,passed,pass_rate,seconds,api_errors
+20261216T154820252396Z-gemma-4-26b-a4b-it-v1,gemma-4-26b-a4b-it,v1,28,0,0.0,45.456,7
+20261216T154820252911Z-gemini-3.5-flash-lite-v1,gemini-3.5-flash-lite,v1,28,3,0.10714285714285714,43.928,2
