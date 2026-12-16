@@ -1,0 +1,8 @@
+Triage this customer support ticket. Return only a JSON object with these fields.
+
+intent: refund, return, shipping_status, cancel, billing_error or other
+order_id: string or null
+amount: number or null
+currency: EUR, USD, GBP or null
+urgency: low, normal or high
+needs_human: boolean
