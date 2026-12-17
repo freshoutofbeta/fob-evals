@@ -3,6 +3,7 @@ import csv
 import json
 from pathlib import Path
 
+from evals.compare import field_table, groups, run_table, table
 from evals.report import evaluate, read_rows, render
 
 RESULTS = Path("results")
@@ -24,8 +25,11 @@ def test_saved_runs_reproduce_the_reports():
 def test_comparison_uses_identical_inputs():
     prompts = {}
     snapshots = set()
-    for path in [RESULTS / "matrix.json", RESULTS / "extra.json"]:
-        for run in json.loads(path.read_text())["runs"]:
+    seen = set()
+    for path in ["matrix.json", "arena/matrix.json", "arena/extra.json"]:
+        for run in json.loads((RESULTS / path).read_text())["runs"]:
+            assert run not in seen
+            seen.add(run)
             folder = RESULTS / run
             snapshots.add((folder / "cases.jsonl").read_bytes())
             info = json.loads((folder / "run.json").read_text())
@@ -33,3 +37,17 @@ def test_comparison_uses_identical_inputs():
             text = (folder / "prompt.txt").read_bytes()
             assert text == prompts.setdefault(info["prompt"], text)
     assert len(snapshots) == 1
+
+
+def test_results_tables_match_the_frozen_matrix():
+    manifest = json.loads((RESULTS / "matrix.json").read_text())
+    configs = groups(manifest)
+    assert len(manifest["models"]) >= 2
+    for model in manifest["models"]:
+        for prompt in ("v1", "v2"):
+            runs = configs[model, prompt]
+            assert len(runs) == 3
+            assert all(r["total"] == 40 for r in runs)
+    report = Path("RESULTS.md").read_text(encoding="utf-8")
+    for make_table in (table, field_table, run_table):
+        assert "\n".join(make_table(configs)) in report

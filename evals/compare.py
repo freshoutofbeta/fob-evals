@@ -41,20 +41,18 @@ def field_table(configs):
 
 
 def run_table(configs):
-    yield "| Model | Prompt | Run | Passed | Rate | Seconds | Tokens | Fenced | Fence only | API errors |"
-    yield "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"
-    for (model, prompt), rows in configs.items():
+    yield "| Run ID | Repeat | Passed | Rate | Seconds | Tokens | Fenced | Fence only | API errors |"
+    yield "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
+    for rows in configs.values():
         for i, r in enumerate(rows, 1):
-            link = f"[{i}](results/{r['run_id']}/summary.json)"
-            yield (f"| {model} | {prompt} | {link} | {r['passed']}/{r['total']} | "
+            link = f"[{r['run_id']}](results/{r['run_id']}/summary.json)"
+            yield (f"| {link} | {i} | {r['passed']}/{r['total']} | "
                    f"{r['pass_rate']:.1%} | {r['seconds']:.3f} | "
                    f"{r['tokens']['totalTokenCount']} | {r['fences']} | {r['fence_only']} | {r['api_errors']} |")
 
 
 if __name__ == "__main__":
-    configs = {}
-    for filename in ["matrix.json", "extra.json"]:
-        manifest = json.loads((Path("results") / filename).read_text())
-        configs.update(groups(manifest))
+    manifest = json.loads(Path("results/matrix.json").read_text())
+    configs = groups(manifest)
     for render in (table, field_table, run_table):
         print(*render(configs), sep="\n", end="\n\n")

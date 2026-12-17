@@ -1,20 +1,22 @@
 {
-  "started": "2026-12-16T15:51:17.787985+00:00",
-  "commit": "a6b0ad1dc85a30dc90c9bbba321de50e123cd6c1",
-  "runs": [
-    "20261216T155117792591Z-gemini-3.5-flash-lite-v1",
-    "20261216T155117791979Z-gemma-4-26b-a4b-it-v1",
-    "20261216T155405276193Z-gemini-3.5-flash-lite-v2",
-    "20261216T155601500180Z-gemma-4-26b-a4b-it-v2",
-    "20261216T155706272494Z-gemini-3.5-flash-lite-v1",
-    "20261216T155942991138Z-gemma-4-26b-a4b-it-v1",
-    "20261216T160036918957Z-gemini-3.5-flash-lite-v2",
-    "20261216T160317869234Z-gemini-3.5-flash-lite-v1",
-    "20261216T160253415607Z-gemma-4-26b-a4b-it-v2",
-    "20261216T160506673849Z-gemini-3.5-flash-lite-v2",
-    "20261216T160654517367Z-gemma-4-26b-a4b-it-v1",
-    "20261216T161142280699Z-gemma-4-26b-a4b-it-v2"
+  "commit": "18405c5d8c07ef826d0bc86aa1c85b392b4b4612",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemma-4-26b-a4b-it",
+    "gemini-3.1-flash-lite"
   ],
-  "ended": "2026-12-16T16:14:53.533529+00:00",
-  "seconds": 1415.746
+  "prompt_order": [
+    "v1",
+    "v2",
+    "v1",
+    "v2",
+    "v1",
+    "v2"
+  ],
+  "spacing_s": 120,
+  "concurrency": 10,
+  "interval": 2.4,
+  "model_stagger_s": 0.8,
+  "runs": [],
+  "started": "2026-12-16T16:20:08.531395+00:00"
 }

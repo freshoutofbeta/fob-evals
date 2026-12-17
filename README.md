@@ -87,24 +87,27 @@ A total API outage always fails.
 ## Compare and gate
 
 [RESULTS.md](RESULTS.md) links the measured runs. Regenerate its tables
-offline with `python -m evals.compare`. To collect new measurements, use
-`--runs 3` for each model and prompt. For example,
+offline with `python -m evals.compare`. The [matrix](results/matrix.json)
+pins the run IDs in repeat order. New runs append to [history](results/history.csv)
+without changing this comparison. To collect new measurements, use
+`--runs 3` for each model and prompt.
 
 ```sh
 python -m evals.run_evals --model gemma-4-26b-a4b-it --prompt prompts/v1.txt \
-  --cases cases/cases.jsonl --runs 3 --concurrency 6 --interval 2.1
+  --cases cases/cases.jsonl --runs 3 --concurrency 10 --interval 2.4
 ```
 
 `--concurrency` caps simultaneous requests. `--interval` spaces new starts
 in seconds. The client retries transient errors with exponential backoff
-and jitter. Increase the interval if you hit rate limits. The
+and jitter. It also checks for a retry delay in a quota error.
+Increase the interval if you hit rate limits. The
 [recorded models](results/discovery/README.md) use temperature zero and
 minimal thinking.
 
 `--min-pass-rate` takes a fraction. Equality passes. Each repeated run must
 clear the threshold. See [the recorded terminal session](results/ci_gate_demo.txt)
-for both exits at the same threshold. The [first pair](results/ci_gate_with_timeouts.txt)
-also shows how timeouts affect the gate. [CI](.github/workflows/evals.yml)
+for both exits at the same threshold. An [earlier replay](results/arena/ci_gate_with_timeouts.txt)
+shows how timeouts affect the gate. [CI](.github/workflows/evals.yml)
 always runs the offline tests. It uses a live gate when the secret is
 available and replays a pinned run otherwise. Replay checks the grader.
 Testing a new prompt needs fresh model replies.
