@@ -1,0 +1,23 @@
+Python 3.12.15
+$ python -m pytest -q tests/test_graders.py
+.............................................                            [100%]
+45 passed in 0.03s
+Exit code 0
+
+0.216 s including startup
+
+Python 3.12.15
+$ python -m pytest -q
+......................................................................   [100%]
+70 passed in 0.20s
+Exit code 0
+
+0.391 s including startup
+
+Python 3.10.22
+$ python -m pytest -q
+......................................................................   [100%]
+70 passed in 0.27s
+Exit code 0
+
+0.735 s including startup

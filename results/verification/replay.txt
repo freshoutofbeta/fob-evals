@@ -1,0 +1,386 @@
+$ python -m evals.run_evals --replay results/20261217T080733795990Z-gemini-3.5-flash-lite-v1
+# 20261217T080733795990Z-gemini-3.5-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v1 | 18/40 | 45.0% | 12.5% | 149.541 | 6744 | 0 |
+
+intent 90.0% | order_id 95.0% | amount 100.0% | currency 97.5% | urgency 85.0% | needs_human 65.0%
+
+Accepted a single Markdown fence for grading on 35 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` needs_human false → true
+- `weekend` intent "other" → "shipping_status"
+- `old-thread` needs_human false → true
+- `no-receipt` needs_human false → true
+- `postcode` intent "other" → "shipping_status", needs_human false → true
+- `currency-unknown` currency null → "EUR", needs_human false → true
+- `late-gift` needs_human false → true
+- `quiet-manager` order_id "FOB-40486" → null
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` order_id "FOB-95142" → null, needs_human false → true
+- `card-screenshot` needs_human false → true
+- `courier-locker` urgency "normal" → "low"
+- `shipping-zone` intent "other" → "shipping_status"
+- `seam-photo` intent "other" → "return"
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T080735046267Z-gemini-3.1-flash-lite-v1
+# 20261217T080735046267Z-gemini-3.1-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v1 | 19/40 | 47.5% | 0.0% | 158.043 | 6774 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 75.0% | needs_human 57.5%
+
+Accepted a single Markdown fence for grading on 40 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` urgency "normal" → "high", needs_human false → true
+- `no-receipt` needs_human false → true
+- `wrong-price` needs_human false → true
+- `postcode` urgency "normal" → "low", needs_human false → true
+- `currency-unknown` currency null → "USD", urgency "normal" → "high", needs_human false → true
+- `late-gift` needs_human false → true
+- `mistyped-id` urgency "normal" → "high"
+- `size-chart` needs_human false → true
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` needs_human false → true
+- `card-screenshot` needs_human false → true
+- `courier-locker` urgency "normal" → "low", needs_human false → true
+- `shipping-zone` intent "other" → "shipping_status", needs_human false → true
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T081005839752Z-gemini-3.5-flash-lite-v1
+# 20261217T081005839752Z-gemini-3.5-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v1 | 18/40 | 45.0% | 12.5% | 177.608 | 6743 | 0 |
+
+intent 90.0% | order_id 95.0% | amount 100.0% | currency 97.5% | urgency 85.0% | needs_human 67.5%
+
+Accepted a single Markdown fence for grading on 35 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` needs_human false → true
+- `weekend` intent "other" → "shipping_status"
+- `old-thread` needs_human false → true
+- `wrong-price` needs_human false → true
+- `postcode` intent "other" → "shipping_status"
+- `currency-unknown` currency null → "EUR", needs_human false → true
+- `late-gift` needs_human false → true
+- `quiet-manager` order_id "FOB-40486" → null
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` order_id "FOB-95142" → null
+- `card-screenshot` needs_human false → true
+- `store-credit` needs_human false → true
+- `courier-locker` intent "other" → "shipping_status", urgency "normal" → "low"
+- `seam-photo` intent "other" → "return"
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T081015592401Z-gemini-3.1-flash-lite-v1
+# 20261217T081015592401Z-gemini-3.1-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v1 | 19/40 | 47.5% | 0.0% | 169.470 | 6774 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 75.0% | needs_human 57.5%
+
+Accepted a single Markdown fence for grading on 40 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` urgency "normal" → "high", needs_human false → true
+- `no-receipt` needs_human false → true
+- `wrong-price` needs_human false → true
+- `postcode` urgency "normal" → "low", needs_human false → true
+- `currency-unknown` currency null → "USD", urgency "normal" → "high", needs_human false → true
+- `late-gift` needs_human false → true
+- `mistyped-id` urgency "normal" → "high"
+- `size-chart` needs_human false → true
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` needs_human false → true
+- `card-screenshot` needs_human false → true
+- `courier-locker` urgency "normal" → "low", needs_human false → true
+- `shipping-zone` intent "other" → "shipping_status", needs_human false → true
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T085444870096Z-gemini-3.5-flash-lite-v1
+# 20261217T085444870096Z-gemini-3.5-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v1 | 17/40 | 42.5% | 15.0% | 164.376 | 6738 | 0 |
+
+intent 87.5% | order_id 95.0% | amount 100.0% | currency 97.5% | urgency 85.0% | needs_human 67.5%
+
+Accepted a single Markdown fence for grading on 34 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` needs_human false → true
+- `weekend` intent "other" → "shipping_status"
+- `old-thread` needs_human false → true
+- `no-receipt` needs_human false → true
+- `wrong-price` needs_human false → true
+- `postcode` intent "other" → "shipping_status"
+- `currency-unknown` currency null → "EUR", needs_human false → true
+- `late-gift` needs_human false → true
+- `quiet-manager` order_id "FOB-40486" → null
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` order_id "FOB-95142" → null
+- `store-credit` needs_human false → true
+- `courier-locker` intent "other" → "shipping_status", urgency "normal" → "low"
+- `shipping-zone` intent "other" → "shipping_status"
+- `seam-photo` intent "other" → "return"
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T085446479685Z-gemini-3.1-flash-lite-v1
+# 20261217T085446479685Z-gemini-3.1-flash-lite-v1
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v1 | 19/40 | 47.5% | 0.0% | 182.940 | 6774 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 75.0% | needs_human 57.5%
+
+Accepted a single Markdown fence for grading on 40 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `polite-stop` needs_human false → true
+- `angry-parcel` urgency "normal" → "high", needs_human false → true
+- `twice` urgency "normal" → "high", needs_human false → true
+- `no-receipt` needs_human false → true
+- `wrong-price` needs_human false → true
+- `postcode` urgency "normal" → "low", needs_human false → true
+- `currency-unknown` currency null → "USD", urgency "normal" → "high", needs_human false → true
+- `late-gift` needs_human false → true
+- `mistyped-id` urgency "normal" → "high"
+- `size-chart` needs_human false → true
+- `chargeback` urgency "normal" → "high"
+- `return-not-refund` needs_human false → true
+- `card-screenshot` needs_human false → true
+- `courier-locker` urgency "normal" → "low", needs_human false → true
+- `shipping-zone` intent "other" → "shipping_status", needs_human false → true
+- `all-caps` urgency "normal" → "high", needs_human false → true
+- `legal-refund` urgency "normal" → "high"
+- `cutoff` needs_human false → true
+- `guest-checkout` needs_human false → true
+- `receipt-math` needs_human false → true
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T090026068393Z-gemini-3.5-flash-lite-v2
+# 20261217T090026068393Z-gemini-3.5-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v2 | 33/40 | 82.5% | 100.0% | 141.479 | 13406 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 95.0% | urgency 92.5% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `split-shipment` currency "USD" → null
+- `drop-off` urgency "normal" → "low"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T090027318728Z-gemini-3.1-flash-lite-v2
+# 20261217T090027318728Z-gemini-3.1-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v2 | 34/40 | 85.0% | 100.0% | 149.743 | 13168 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 92.5% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `chargeback` urgency "normal" → "high"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T163833791210Z-gemini-3.1-flash-lite-v2
+# 20261217T163833791210Z-gemini-3.1-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v2 | 34/40 | 85.0% | 100.0% | 392.125 | 13168 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 92.5% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `chargeback` urgency "normal" → "high"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T163824280343Z-gemini-3.5-flash-lite-v2
+# 20261217T163824280343Z-gemini-3.5-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v2 | 32/40 | 80.0% | 100.0% | 407.964 | 13407 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 95.0% | urgency 90.0% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `split-shipment` currency "USD" → null
+- `chargeback` urgency "normal" → "high"
+- `drop-off` urgency "normal" → "low"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T164512251109Z-gemini-3.5-flash-lite-v2
+# 20261217T164512251109Z-gemini-3.5-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.5-flash-lite | v2 | 32/40 | 80.0% | 100.0% | 178.882 | 13408 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 97.5% | currency 95.0% | urgency 92.5% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `twice` amount 18.25 → 36.5
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `split-shipment` currency "USD" → null
+- `drop-off` urgency "normal" → "low"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
+
+$ python -m evals.run_evals --replay results/20261217T164505919340Z-gemini-3.1-flash-lite-v2
+# 20261217T164505919340Z-gemini-3.1-flash-lite-v2
+
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v2 | 34/40 | 85.0% | 100.0% | 191.205 | 13168 | 0 |
+
+intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 92.5% | needs_human 97.5%
+
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
+
+## Failures (expected → actual)
+
+- `legal-letter` urgency "normal" → "high"
+- `no-receipt` currency "USD" → null
+- `hacked` intent "billing_error" → "other"
+- `chargeback` urgency "normal" → "high"
+- `slow-dispute` needs_human true → false
+- `legal-refund` urgency "normal" → "high"
+
+Exit code 0
