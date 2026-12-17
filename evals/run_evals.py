@@ -17,8 +17,8 @@ def arguments():
     parser.add_argument("--prompt", type=Path, default=Path("prompts/v2.txt"))
     parser.add_argument("--cases", type=Path, default=Path("cases/cases.jsonl"))
     parser.add_argument("--runs", type=int, default=1)
-    parser.add_argument("--concurrency", type=int, default=6)
-    parser.add_argument("--interval", type=float, default=2.1, help="seconds between starts")
+    parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument("--interval", type=float, default=2.5, help="seconds between attempts")
     parser.add_argument("--min-pass-rate", type=float, help="fraction from 0 to 1")
     args = parser.parse_args()
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
@@ -45,14 +45,16 @@ def main():
         if not args.replay:
             save(folder, summary, verdicts)
         print(render(summary, verdicts))
-        if summary["api_errors"]:
-            print("Incomplete API coverage. Counted missing answers as failures.")
-            failed |= summary["api_errors"] == summary["total"]
+        if not summary["valid"]:
+            print("INVALID — API errors. Rerun this configuration.")
+            failed = True
         if args.min_pass_rate is not None:
             rate = summary["pass_rate"]
-            ok = rate >= args.min_pass_rate and summary["api_errors"] < summary["total"]
+            ok = rate >= args.min_pass_rate and summary["valid"]
             print(f"Gate {'PASS' if ok else 'FAIL'}   {rate:.1%}   minimum {args.min_pass_rate:.1%}")
             failed |= not ok
+        if summary.get("daily_limit"):
+            break
     return int(failed)
 
 

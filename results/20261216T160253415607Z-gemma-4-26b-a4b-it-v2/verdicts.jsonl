@@ -1,40 +1,40 @@
-{"id": "track-mug", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "keep-boots", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "fifty-quid", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "legal-letter", "passed": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "needs_human"], "diffs": {"urgency": {"expected": "normal", "actual": "high"}}}
-{"id": "label", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "polite-stop", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "angry-parcel", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "twice", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "weekend", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "old-thread", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "sin-prisa", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "no-receipt", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "wrong-price", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "callback", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "hacked", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "never-mind", "passed": false, "errors": [], "correct": ["order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {"intent": {"expected": "shipping_status", "actual": "other"}}}
-{"id": "postcode", "passed": false, "errors": ["HTTP 429 after 8 attempts"], "correct": [], "diffs": {}}
-{"id": "euro-comma", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "split-shipment", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "chat-log", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "currency-unknown", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "late-gift", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "refund-pending", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "mistyped-id", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "size-chart", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "quiet-manager", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "chargeback", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "return-not-refund", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "card-screenshot", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "store-credit", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "courier-locker", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "shipping-zone", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "seam-photo", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "drop-off", "passed": false, "errors": ["HTTP 429 after 8 attempts"], "correct": [], "diffs": {}}
-{"id": "all-caps", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "slow-dispute", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "legal-refund", "passed": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "needs_human"], "diffs": {"urgency": {"expected": "normal", "actual": "high"}}}
-{"id": "cutoff", "passed": false, "errors": ["HTTP 503 after 8 attempts"], "correct": [], "diffs": {}}
-{"id": "guest-checkout", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
-{"id": "receipt-math", "passed": true, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "track-mug", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "keep-boots", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "fifty-quid", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "legal-letter", "passed": false, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "needs_human"], "diffs": {"urgency": {"expected": "normal", "actual": "high"}}}
+{"id": "label", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "polite-stop", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "angry-parcel", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "twice", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "weekend", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "old-thread", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "sin-prisa", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "no-receipt", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "wrong-price", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "callback", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "hacked", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "never-mind", "passed": false, "format_strict": true, "fenced": false, "errors": [], "correct": ["order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {"intent": {"expected": "shipping_status", "actual": "other"}}}
+{"id": "postcode", "passed": false, "format_strict": false, "fenced": false, "errors": ["HTTP 429 after 8 attempts"], "correct": [], "diffs": {}}
+{"id": "euro-comma", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "split-shipment", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "chat-log", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "currency-unknown", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "late-gift", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "refund-pending", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "mistyped-id", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "size-chart", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "quiet-manager", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "chargeback", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "return-not-refund", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "card-screenshot", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "store-credit", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "courier-locker", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "shipping-zone", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "seam-photo", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "drop-off", "passed": false, "format_strict": false, "fenced": false, "errors": ["HTTP 429 after 8 attempts"], "correct": [], "diffs": {}}
+{"id": "all-caps", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "slow-dispute", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "legal-refund", "passed": false, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "needs_human"], "diffs": {"urgency": {"expected": "normal", "actual": "high"}}}
+{"id": "cutoff", "passed": false, "format_strict": false, "fenced": false, "errors": ["HTTP 503 after 8 attempts"], "correct": [], "diffs": {}}
+{"id": "guest-checkout", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}
+{"id": "receipt-math", "passed": true, "format_strict": true, "fenced": false, "errors": [], "correct": ["intent", "order_id", "amount", "currency", "urgency", "needs_human"], "diffs": {}}

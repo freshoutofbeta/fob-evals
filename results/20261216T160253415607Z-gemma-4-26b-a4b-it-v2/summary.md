@@ -1,12 +1,14 @@
 # 20261216T160253415607Z-gemma-4-26b-a4b-it-v2
 
-| Model | Prompt | Passed | Rate | Seconds | Tokens | API errors |
-|---|---|---:|---:|---:|---:|---:|
-| gemma-4-26b-a4b-it | v2 | 34/40 | 85.0% | 241.090 | 12182 | 3 |
+INVALID — API errors. Excluded from comparisons.
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemma-4-26b-a4b-it | v2 | 34/40 | 85.0% | 92.5% | 241.090 | 12182 | 3 |
 
 intent 90.0% | order_id 92.5% | amount 92.5% | currency 92.5% | urgency 87.5% | needs_human 92.5%
 
-Markdown fences broke 0 replies. In 0 the wrapper was the only defect.
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
 
 ## Failures (expected → actual)
 

@@ -1,12 +1,14 @@
 # 20261216T160337568787Z-gemini-3.1-flash-lite-v2
 
-| Model | Prompt | Passed | Rate | Seconds | Tokens | API errors |
-|---|---|---:|---:|---:|---:|---:|
-| gemini-3.1-flash-lite | v2 | 34/40 | 85.0% | 129.544 | 13168 | 0 |
+VALID
+
+| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| gemini-3.1-flash-lite | v2 | 34/40 | 85.0% | 100.0% | 129.544 | 13168 | 0 |
 
 intent 97.5% | order_id 100.0% | amount 100.0% | currency 97.5% | urgency 92.5% | needs_human 97.5%
 
-Markdown fences broke 0 replies. In 0 the wrapper was the only defect.
+Accepted a single Markdown fence for grading on 0 replies. Only raw JSON objects count toward format_strict.
 
 ## Failures (expected → actual)
 

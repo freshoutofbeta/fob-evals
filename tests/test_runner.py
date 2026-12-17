@@ -32,7 +32,7 @@ def saved(tmp_path, monkeypatch):
     Path("prompt.txt").write_text("Extract.")
     answers = iter([json.dumps(cases[0]["expected"]), "oops"])
 
-    def stub(model, text):
+    def stub(model, text, pace):
         assert text.startswith("Extract.\n\nTicket:\n")
         return {"text": next(answers), "usage": {"totalTokenCount": 17}}
 
@@ -120,16 +120,19 @@ def test_bad_flags_are_rejected(monkeypatch, flag, value):
     assert exc.value.code == 2
 
 
-def test_transport_errors_count_as_misses(saved, monkeypatch):
+def test_one_transport_error_invalidates_entire_run(saved, monkeypatch):
     path = saved / "raw.jsonl"
     rows = read_rows(path)
     error = {"error": "HTTP 503", "text": "", "usage": {}}
     rows[1].update(error)
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     summary, _ = evaluate(saved)
+    assert not summary["valid"]
     assert summary["api_errors"] == 1 and summary["pass_rate"] == 0.5
     monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved), "--min-pass-rate", "0.5"])
-    assert run_evals.main() == 0
+    assert run_evals.main() == 1
+    monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved)])
+    assert run_evals.main() == 1
     rows[0].update(error)
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved)])
@@ -157,3 +160,41 @@ def test_throttling_respects_quota_hint(monkeypatch):
     assert models.retry_seconds(BytesIO(b"Please retry in 3.1s")) == 3.1
     assert models.retry_seconds(BytesIO(b"retry in 900s")) == 60
     assert models.retry_seconds(BytesIO(b"retry later")) == 0
+
+
+def test_daily_limit_cancels_pending_calls(tmp_path, monkeypatch):
+    from io import BytesIO
+
+    attempts = []
+
+    def respond(request, timeout):
+        attempts.append(1)
+        body = BytesIO(b'{"message":"limit: 20, model: test. Requests per day"}')
+        raise HTTPError("offline", 429, "", {}, body)
+
+    cases = read_cases(Path("cases/cases.jsonl"))[:4]
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(models, "urlopen", respond)
+    Path("prompt.txt").write_text("Extract.")
+    folder = capture.capture("offline", Path("prompt.txt"), cases, 1)
+    summary, verdicts = evaluate(folder)
+    assert len(attempts) == 1
+    assert summary["daily_limit"] and not summary["valid"]
+    assert summary["api_errors"] == len(cases)
+    assert "20" in verdicts[0]["errors"][0]
+
+
+def test_exhaustion_preserves_attempts_and_paces_retries(monkeypatch):
+    def respond(request, timeout):
+        raise HTTPError("offline", 503, "", {}, None)
+
+    starts = []
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(models, "urlopen", respond)
+    monkeypatch.setattr(models.time, "sleep", lambda _: None)
+    with pytest.raises(models.RequestFailure) as failure:
+        models.request("/local", pace=lambda: starts.append(1))
+    assert len(starts) == models.MAX_ATTEMPTS
+    assert len(failure.value.retries) == len(starts) - 1
+    assert not failure.value.daily

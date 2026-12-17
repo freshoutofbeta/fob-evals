@@ -4,9 +4,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import Lock
+from threading import Event, Lock
 
-from .models import generate, generation_config
+from .models import MAX_ATTEMPTS, RequestFailure, generate, generation_config
 
 
 def stamp():
@@ -26,18 +26,27 @@ def capture(model, prompt, cases, concurrency, interval=0):
         encoding="utf-8",
     )
 
-    # Limit the rate of new calls even when the previous requests finish early.
+    # Share a single pace across workers, including retry attempts.
+    daily_limit = Event()
     lock = Lock()
     next_start = clock
 
-    def ask(case):
+    def pace():
         nonlocal next_start
         with lock:
             time.sleep(max(0, next_start - time.perf_counter()))
+            if daily_limit.is_set():
+                raise RuntimeError("Skipped after daily quota")
             next_start = time.perf_counter() + interval
+
+    def ask(case):
         start = time.perf_counter()
         try:
-            answer = generate(model, instruction + "\n\nTicket:\n" + case["input"])
+            answer = generate(model, instruction + "\n\nTicket:\n" + case["input"], pace)
+        except RequestFailure as err:
+            if err.daily:
+                daily_limit.set()
+            answer = {"error": str(err), "text": "", "usage": {}, "retries": err.retries}
         except RuntimeError as err:
             answer = {"error": str(err), "text": "", "usage": {}}
         return {"id": case["id"], **answer, "seconds": round(time.perf_counter() - start, 3)}
@@ -50,6 +59,7 @@ def capture(model, prompt, cases, concurrency, interval=0):
                 log.flush()
     info = dict(run_id=folder.name, model=model, prompt=prompt.stem,
                 settings=generation_config(model), concurrency=concurrency,
-                interval=interval, started=started, ended=stamp(), seconds=round(time.perf_counter() - clock, 3))
+                interval=interval, max_attempts=MAX_ATTEMPTS, daily_limit=daily_limit.is_set(),
+                started=started, ended=stamp(), seconds=round(time.perf_counter() - clock, 3))
     (folder / "run.json").write_text(json.dumps(info, indent=2) + "\n")
     return folder

@@ -28,7 +28,7 @@ def evaluate(folder):
         raise ValueError("Saved responses do not match the case IDs and order.")
     verdicts = []
     for case, answer in zip(cases, raw):
-        verdict = grade(answer["text"], case["expected"])
+        verdict = grade("" if "error" in answer else answer["text"], case["expected"])
         if "error" in answer:
             verdict["errors"] = [answer["error"]]
         verdicts.append({"id": case["id"], **verdict})
@@ -38,10 +38,11 @@ def evaluate(folder):
     correct = {f: sum(f in v["correct"] for v in verdicts) for f in FIELDS}
     tokens = {name: sum(r["usage"].get(name, 0) for r in raw) for name in
               ("promptTokenCount", "candidatesTokenCount", "thoughtsTokenCount", "totalTokenCount")}
-    summary = dict(**info, total=total, passed=passed, pass_rate=passed / total,
+    errors = sum("error" in r for r in raw)
+    summary = dict(**info, valid=errors == 0, total=total, passed=passed, pass_rate=passed / total,
                    from_failure=sum(c.get("source") == "from_failure" for c in cases),
                    field_correct=correct, field_accuracy={f: n / total for f, n in correct.items()},
-                   tokens=tokens, api_errors=sum("error" in r for r in raw),
+                   tokens=tokens, api_errors=errors,
                    missing_usage=sum("totalTokenCount" not in r["usage"] for r in raw),
                    fences=sum(v["fenced"] for v in verdicts),
                    format_strict=sum(v["format_strict"] for v in verdicts) / total,
@@ -58,7 +59,8 @@ def differences(diffs):
 
 
 def render(s, verdicts):
-    lines = [f"# {s['run_id']}", "",
+    status = "VALID" if s["valid"] else "INVALID — API errors. Excluded from comparisons."
+    lines = [f"# {s['run_id']}", "", status, "",
              "| Model | Prompt | Passed | Rate | format_strict | Seconds | Tokens | API errors |",
              "|---|---|---:|---:|---:|---:|---:|---:|",
              f"| {s['model']} | {s['prompt']} | {s['passed']}/{s['total']} | "
@@ -91,7 +93,7 @@ def write_reports(folder, summary, verdicts):
 
 def append_history(folder, summary):
     history = folder.parent / "history.csv"
-    columns = "run_id,model,prompt,total,passed,pass_rate,format_strict,seconds,api_errors".split(",")
+    columns = "run_id,model,prompt,valid,total,passed,pass_rate,format_strict,seconds,api_errors".split(",")
     with history.open("a", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore", lineterminator="\n")
         if stream.tell() == 0:

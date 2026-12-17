@@ -13,6 +13,7 @@
   "started": "2026-12-16T16:11:42.280695+00:00",
   "ended": "2026-12-16T16:14:53.530036+00:00",
   "seconds": 191.249,
+  "valid": false,
   "total": 40,
   "passed": 36,
   "pass_rate": 0.9,
@@ -42,7 +43,7 @@
   "api_errors": 1,
   "missing_usage": 1,
   "fences": 0,
-  "fence_only": 0,
+  "format_strict": 0.975,
   "retries": 53,
   "failed_ids": [
     "legal-letter",

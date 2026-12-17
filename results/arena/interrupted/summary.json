@@ -1,0 +1,53 @@
+{
+  "reason": "Judge stopped before capture completed. No final timings or scores.",
+  "runs": [
+    {
+      "run_id": "20261216T162008531934Z-gemini-3.5-flash-lite-v1",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 4,
+      "cases": 40,
+      "api_errors": 0
+    },
+    {
+      "run_id": "20261216T162009332527Z-gemma-4-26b-a4b-it-v1",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 35,
+      "cases": 40,
+      "api_errors": 1
+    },
+    {
+      "run_id": "20261216T162010131891Z-gemini-3.1-flash-lite-v1",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 19,
+      "cases": 40,
+      "api_errors": 0
+    },
+    {
+      "run_id": "20261216T162208532436Z-gemini-3.5-flash-lite-v2",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 0,
+      "cases": 40,
+      "api_errors": 0
+    },
+    {
+      "run_id": "20261216T162209332103Z-gemma-4-26b-a4b-it-v2",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 11,
+      "cases": 40,
+      "api_errors": 0
+    },
+    {
+      "run_id": "20261216T162210132100Z-gemini-3.1-flash-lite-v2",
+      "valid": false,
+      "status": "INVALID (interrupted)",
+      "saved_rows": 8,
+      "cases": 40,
+      "api_errors": 0
+    }
+  ]
+}
