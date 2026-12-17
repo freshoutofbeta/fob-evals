@@ -42,3 +42,6 @@ the saved portion of the interrupted captures. Those observations support
 the planned volume. They cannot guarantee today's quota or account for
 other use of the project. A daily 429 stops further calls on that model.
 The CI and replay checks use saved responses.
+
+The [retry check for Gemma 4 26B](m2_gemma.json) exhausted its attempts
+on the one-word probe. None of the discovery probes count as suite runs.

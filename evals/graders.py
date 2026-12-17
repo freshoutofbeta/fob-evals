@@ -98,3 +98,7 @@ def grade(text, expected):
                 diffs[field] = {"expected": expected[field], "actual": obj.get(field, "<missing>")}
     return {"passed": not (errors or diffs), "format_strict": isinstance(obj, dict) and not fenced,
             "fenced": fenced, "errors": errors, "correct": correct, "diffs": diffs}
+
+
+# Keep the original diagnostic entry point for callers of the first grader.
+diagnose = grade

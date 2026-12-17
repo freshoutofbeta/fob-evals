@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-17T08:10:03.147972+00:00",
+  "prompt": "Reply with just the word OK.",
+  "probes": {
+    "gemini-3.5-flash-lite": {
+      "utc": "2026-12-17T08:10:03.148222+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 200,
+      "version": "gemini-3.5-flash-lite",
+      "ok": true,
+      "finish": "STOP",
+      "usage": {
+        "promptTokenCount": 8,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 9,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    },
+    "gemini-3.1-flash-lite": {
+      "utc": "2026-12-17T08:10:04.623788+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 200,
+      "version": "gemini-3.1-flash-lite",
+      "ok": true,
+      "finish": "STOP",
+      "usage": {
+        "promptTokenCount": 8,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 9,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8
+          }
+        ],
+        "serviceTier": "standard"
+      }
+    }
+  }
+}
