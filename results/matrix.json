@@ -1,0 +1,24 @@
+{
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "prompt_order": [
+    "v1",
+    "v1",
+    "v1",
+    "v2",
+    "v2",
+    "v2"
+  ],
+  "runs": [
+    "20261217T080733795990Z-gemini-3.5-flash-lite-v1",
+    "20261217T080735046267Z-gemini-3.1-flash-lite-v1",
+    "20261217T081005839752Z-gemini-3.5-flash-lite-v1",
+    "20261217T081015592401Z-gemini-3.1-flash-lite-v1",
+    "20261217T085444870096Z-gemini-3.5-flash-lite-v1",
+    "20261217T085446479685Z-gemini-3.1-flash-lite-v1"
+  ],
+  "commit": "dc318da758493cd04b543f072d7e6f7211585674",
+  "started": "2026-12-17T08:07:33.795396+00:00"
+}
