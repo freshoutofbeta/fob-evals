@@ -1,0 +1,64 @@
+{
+  "utc": "2026-12-17T08:06:59.652685+00:00",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "prompt_order": [
+    "v1",
+    "v1",
+    "v1",
+    "v2",
+    "v2",
+    "v2"
+  ],
+  "concurrency": 4,
+  "interval": 2.5,
+  "max_attempts": 14,
+  "stagger_s": 1.25,
+  "case_count": 40,
+  "previous_429": {
+    "source": "logs/arenaA.gemini.log",
+    "model": "gemini-3.8-flash",
+    "free_tier_requests_per_day": 20
+  },
+  "budget": {
+    "gemini-3.5-flash-lite": {
+      "daily_cap": null,
+      "prior_day_successful_tickets": {
+        "20261216T154820252911Z-gemini-3.5-flash-lite-v1": 26,
+        "20261216T155117792591Z-gemini-3.5-flash-lite-v1": 39,
+        "20261216T155405276193Z-gemini-3.5-flash-lite-v2": 39,
+        "20261216T155706272494Z-gemini-3.5-flash-lite-v1": 40,
+        "20261216T160036918957Z-gemini-3.5-flash-lite-v2": 40,
+        "20261216T160317869234Z-gemini-3.5-flash-lite-v1": 40,
+        "20261216T160506673849Z-gemini-3.5-flash-lite-v2": 40,
+        "20261216T162008531934Z-gemini-3.5-flash-lite-v1": 4,
+        "20261216T162208532436Z-gemini-3.5-flash-lite-v2": 0
+      },
+      "prior_observed_floor": 268,
+      "probes_today": 1,
+      "planned_tickets": 240,
+      "remaining_below_observed_floor": 27,
+      "max_wire_attempts_excluding_reruns": 3360
+    },
+    "gemini-3.1-flash-lite": {
+      "daily_cap": null,
+      "prior_day_successful_tickets": {
+        "20261216T160036704506Z-gemini-3.1-flash-lite-v1": 40,
+        "20261216T160337568787Z-gemini-3.1-flash-lite-v2": 40,
+        "20261216T160547116341Z-gemini-3.1-flash-lite-v1": 40,
+        "20261216T160747658341Z-gemini-3.1-flash-lite-v2": 40,
+        "20261216T160953247018Z-gemini-3.1-flash-lite-v1": 40,
+        "20261216T161138757726Z-gemini-3.1-flash-lite-v2": 40,
+        "20261216T162010131891Z-gemini-3.1-flash-lite-v1": 19,
+        "20261216T162210132100Z-gemini-3.1-flash-lite-v2": 8
+      },
+      "prior_observed_floor": 267,
+      "probes_today": 1,
+      "planned_tickets": 240,
+      "remaining_below_observed_floor": 26,
+      "max_wire_attempts_excluding_reruns": 3360
+    }
+  }
+}

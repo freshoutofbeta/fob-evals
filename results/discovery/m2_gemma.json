@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-17T08:05:19.582133+00:00",
+  "model": "gemma-4-26b-a4b-it",
+  "prompt": "Reply with just the word OK.",
+  "error": "HTTP 503 after 8 attempts",
+  "ended": "2026-12-17T08:07:32.790579+00:00"
+}

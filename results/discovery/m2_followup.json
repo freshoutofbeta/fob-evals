@@ -1,0 +1,107 @@
+{
+  "utc": "2026-12-17T08:04:48.760839+00:00",
+  "prompt": "Reply with just the word OK.",
+  "probes": {
+    "gemma-4-26b-a4b-it": {
+      "utc": "2026-12-17T08:04:48.761063+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 503,
+      "limits": [],
+      "quota_ids": [],
+      "quota_values": [],
+      "per_day": false,
+      "retry_delay": []
+    },
+    "gemma-4-31b-it": {
+      "utc": "2026-12-17T08:04:49.994986+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "error": "TimeoutError"
+    },
+    "gemini-3.5-flash": {
+      "utc": "2026-12-17T08:05:31.086031+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "error": "TimeoutError"
+    },
+    "gemini-pro-latest": {
+      "utc": "2026-12-17T08:06:12.165667+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 429,
+      "limits": [
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ]
+      ],
+      "quota_ids": [
+        "GenerateContentInputTokensPerModelPerDay-FreeTier",
+        "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+        "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+      ],
+      "quota_values": [],
+      "per_day": true,
+      "retry_delay": [
+        "23h53m47.745279642s."
+      ]
+    },
+    "gemini-4-neon": {
+      "utc": "2026-12-17T08:06:13.320915+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 429,
+      "limits": [
+        [
+          "0",
+          "gemini-4-neon"
+        ],
+        [
+          "0",
+          "gemini-4-neon"
+        ],
+        [
+          "0",
+          "gemini-4-neon"
+        ],
+        [
+          "0",
+          "gemini-4-neon"
+        ]
+      ],
+      "quota_ids": [
+        "GenerateContentInputTokensPerModelPerMinute-FreeTier",
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+        "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+        "GenerateContentInputTokensPerModelPerDay-FreeTier"
+      ],
+      "quota_values": [],
+      "per_day": true,
+      "retry_delay": [
+        "23h53m46.545275431s."
+      ]
+    }
+  }
+}

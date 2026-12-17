@@ -20,3 +20,25 @@ requested word in the initial check.
 
 These are connectivity checks. They don't enter the pass rates or token
 totals for the ticket runs.
+
+## Model selection for the new matrix
+
+The [initial probes](m2_probes.json) and [follow-up](m2_followup.json)
+ran before collecting tickets. The Pro endpoints and Gemini 4 Neon
+reported a zero free-tier daily request allowance. Argon returned HTTP
+404. Gemini 3.7 Flash identified its serving version as Gemini 3.8 Flash.
+The [recorded 429](m2_budget.json) for that version gives a daily limit of
+20, below even one 40-ticket run. Gemini 3.5 Flash timed out twice. The
+Gemma endpoints returned service errors or timed out. A failed probe
+doesn't establish the quality or quota of a model.
+
+We selected the two Flash-Lite versions that returned the requested word
+at minimal thinking. Neither exposed a daily cap in successful responses.
+[Google's quota documentation](https://aistudio.google.com/docs/rate-limits)
+places the reset at midnight Pacific time. After reset we budgeted one
+probe and 240 tickets per version. The [pre-run budget](m2_budget.json)
+counts successful ticket responses from the preceding quota day, including
+the saved portion of the interrupted captures. Those observations support
+the planned volume. They cannot guarantee today's quota or account for
+other use of the project. A daily 429 stops further calls on that model.
+The CI and replay checks use saved responses.

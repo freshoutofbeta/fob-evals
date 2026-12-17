@@ -1,0 +1,164 @@
+{
+  "utc": "2026-12-17T08:03:30.291676+00:00",
+  "prompt": "Reply with just the word OK.",
+  "probes": {
+    "gemini-3.1-pro-preview": {
+      "utc": "2026-12-17T08:03:30.291945+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 429,
+      "limits": [
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ],
+        [
+          "0",
+          "gemini-3.1-pro"
+        ]
+      ],
+      "quota_ids": [
+        "GenerateContentInputTokensPerModelPerDay-FreeTier",
+        "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier",
+        "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+      ],
+      "quota_values": [],
+      "per_day": true,
+      "retry_delay": [
+        "23h56m29.600498596s."
+      ]
+    },
+    "gemini-3.5-flash": {
+      "utc": "2026-12-17T08:03:30.954019+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "error": "TimeoutError"
+    },
+    "gemini-3.7-flash": {
+      "utc": "2026-12-17T08:03:56.510698+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 200,
+      "version": "gemini-3.8-flash",
+      "ok": true,
+      "finish": "STOP",
+      "usage": {
+        "promptTokenCount": 8,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 85,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8
+          }
+        ],
+        "thoughtsTokenCount": 76,
+        "serviceTier": "standard"
+      },
+      "quota_headers": {}
+    },
+    "gemini-4-argon": {
+      "utc": "2026-12-17T08:04:05.482107+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 404,
+      "limits": [],
+      "quota_ids": [],
+      "quota_values": [],
+      "per_day": false,
+      "retry_delay": []
+    },
+    "gemma-4-31b-it": {
+      "utc": "2026-12-17T08:04:06.145467+00:00",
+      "settings": {
+        "temperature": 0
+      },
+      "status": 503,
+      "limits": [],
+      "quota_ids": [],
+      "quota_values": [],
+      "per_day": false,
+      "retry_delay": []
+    },
+    "gemini-3.5-flash-lite": {
+      "utc": "2026-12-17T08:04:06.869760+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 200,
+      "version": "gemini-3.5-flash-lite",
+      "ok": true,
+      "finish": "STOP",
+      "usage": {
+        "promptTokenCount": 8,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 9,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "quota_headers": {}
+    },
+    "gemma-4-26b-a4b-it": {
+      "utc": "2026-12-17T08:04:07.914000+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 503,
+      "limits": [],
+      "quota_ids": [],
+      "quota_values": [],
+      "per_day": false,
+      "retry_delay": []
+    },
+    "gemini-3.1-flash-lite": {
+      "utc": "2026-12-17T08:04:08.657115+00:00",
+      "settings": {
+        "temperature": 0,
+        "thinkingConfig": {
+          "thinkingLevel": "MINIMAL"
+        }
+      },
+      "status": 200,
+      "version": "gemini-3.1-flash-lite",
+      "ok": true,
+      "finish": "STOP",
+      "usage": {
+        "promptTokenCount": 8,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 9,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 8
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "quota_headers": {}
+    }
+  }
+}
