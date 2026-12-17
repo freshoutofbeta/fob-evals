@@ -1,4 +1,4 @@
-"""One case passes only if the wire format and every field pass."""
+"""Score the JSON object and track raw formatting independently."""
 import json
 import math
 
@@ -76,31 +76,25 @@ def reject_constant(token):
 
 
 def grade(text, expected):
+    """Allow one complete JSON fence. Never search prose for a usable object."""
+    lines = text.strip().splitlines()
+    fenced = (len(lines) >= 3 and lines[0].rstrip().lower() in {"```json", "```"}
+              and lines[-1].strip() == "```")
+    if fenced:
+        text = "\n".join(lines[1:-1])
     try:
         obj = json.loads(text, object_pairs_hook=unique_object, parse_constant=reject_constant)
         errors = schema_errors(obj)
     except ValueError as exc:
         obj = None
         errors = ["invalid JSON: " + str(exc)]
-        if text.strip().startswith("```"):
-            errors = ["invalid JSON: Markdown fence"]
-    if not isinstance(obj, dict):
-        return {"passed": False, "errors": errors, "correct": [], "diffs": {}}
+
     correct, diffs = [], {}
-    for field in FIELDS:
-        if field in obj and matches(field, obj[field], expected[field]):
-            correct.append(field)
-        else:
-            diffs[field] = {"expected": expected[field], "actual": obj.get(field, "<missing>")}
-    return {"passed": not (errors or diffs), "errors": errors, "correct": correct, "diffs": diffs}
-
-
-def diagnose(text, expected):
-    """Show mistakes under a single Markdown fence without granting credit."""
-    result = grade(text, expected)
-    lines = text.strip().splitlines()
-    if len(lines) > 2 and lines[0].lower() in {"```json", "```"} and lines[-1] == "```":
-        inner = grade("\n".join(lines[1:-1]), expected)
-        result["inside_fence"] = inner["diffs"]
-        result["fence_only"] = inner["passed"]
-    return result
+    if isinstance(obj, dict):
+        for field in FIELDS:
+            if field in obj and matches(field, obj[field], expected[field]):
+                correct.append(field)
+            else:
+                diffs[field] = {"expected": expected[field], "actual": obj.get(field, "<missing>")}
+    return {"passed": not (errors or diffs), "format_strict": isinstance(obj, dict) and not fenced,
+            "fenced": fenced, "errors": errors, "correct": correct, "diffs": diffs}

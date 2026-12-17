@@ -22,7 +22,7 @@ def test_regressions_trace_to_actual_field_errors():
         assert summary["prompt"] == "v1"
         seed = next(v for v in verdicts if v["id"] == case["seed_id"])
         assert not seed["passed"]
-        assert case["field"] in (seed["diffs"] or seed.get("inside_fence", {}))
+        assert case["field"] in seed["diffs"]
 
 
 @pytest.fixture

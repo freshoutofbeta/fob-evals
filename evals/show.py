@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .graders import diagnose
+from .graders import grade
 from .report import differences, read_rows
 
 
@@ -27,12 +27,11 @@ def main():
     print("\nReceived", answer.get("error") or answer["text"])
     if "error" in answer:
         return
-    verdict = diagnose(answer["text"], case["expected"])
+    verdict = grade(answer["text"], case["expected"])
     print("\nPASS" if verdict["passed"] else "\nFAIL", *verdict["errors"])
     if verdict["diffs"]:
         print(differences(verdict["diffs"]))
-    if verdict.get("inside_fence"):
-        print("Inside fence only —", differences(verdict["inside_fence"]))
+    print("format_strict", verdict["format_strict"])
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from evals.graders import diagnose, exact, grade, normalize, schema_errors
+from evals.graders import exact, grade, normalize, schema_errors
 
 LABEL = dict(intent="refund", order_id="FOB-01234", amount=50,
              currency="GBP", urgency="normal", needs_human=False)
@@ -65,21 +65,34 @@ def test_bad_payloads_get_no_credit(text):
     assert not result["passed"] and not result["correct"] and result["errors"]
 
 
-def test_fenced_diagnostics_never_give_credit():
+@pytest.mark.parametrize("language", ["json", "JSON", ""])
+def test_one_fence_can_pass_without_strict_format(language):
+    result = grade(f"  ```{language}\r\n{json.dumps(LABEL)}\r\n```\n", LABEL)
+    assert result["passed"] and result["fenced"] and not result["format_strict"]
+
+
+def test_format_does_not_depend_on_field_correctness():
+    assert check()["format_strict"]
+    assert check(currency="USD")["format_strict"]
+    assert check(amount="50")["format_strict"]
     body = json.dumps({**LABEL, "currency": "USD"})
-    result = diagnose(f"```json\n{body}\n```", LABEL)
-    assert result["inside_fence"]["currency"]["actual"] == "USD"
-    assert not result["correct"] and not result["passed"]
+    result = grade(f"```json\n{body}\n```", LABEL)
+    assert result["diffs"]["currency"]["actual"] == "USD"
+    assert len(result["correct"]) == 5
+    assert not result["passed"] and not result["format_strict"]
+
+
+@pytest.mark.parametrize("wrapper", [
+    "Here you go: {}", "{} done", "Here:\n```json\n{}\n```", "```json\n{}\n```\nOK",
+    "```json\n{0}\n```\n```json\n{0}\n```", "```js\n{}\n```", "```json\n{}",
+    "```json\n???\n```", "```json\n[{}]\n```", "```json\n```json\n{}\n```\n```",
+])
+def test_prose_multiple_or_invalid_blocks_fail(wrapper):
+    result = grade(wrapper.format(json.dumps(LABEL)), LABEL)
+    assert not result["passed"] and not result["format_strict"] and not result["correct"]
 
 
 def test_wrong_field_does_not_erase_correct_fields():
     result = check(intent="return")
     assert len(result["correct"]) == 5
     assert not result["passed"]
-
-
-def test_fence_only_is_diagnostic():
-    body = json.dumps(LABEL)
-    result = diagnose(f"```json\n{body}\n```", LABEL)
-    assert result["fence_only"] and not result["passed"]
-    assert not diagnose("```\n???\n```", LABEL)["fence_only"]
