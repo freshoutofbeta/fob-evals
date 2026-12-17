@@ -89,3 +89,13 @@ def test_interrupted_recordings_are_labelled_and_excluded():
         assert not r["valid"]
         assert r["saved_rows"] == len(rows) < r["cases"]
         assert r["api_errors"] == sum("error" in row for row in rows)
+
+
+def test_baseline_failures_have_content_differences():
+    manifest = json.loads((RESULTS / "matrix.json").read_text())
+    for (_, prompt), rows in groups(manifest).items():
+        if prompt == "v1":
+            for run in rows:
+                verdicts = read_rows(RESULTS / run["run_id"] / "verdicts.jsonl")
+                assert all(not v["errors"] for v in verdicts)
+                assert all(v["diffs"] for v in verdicts if not v["passed"])

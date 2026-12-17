@@ -1,6 +1,7 @@
 """Rebuild the comparison from frozen run summaries without API calls."""
 import json
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 from statistics import mean
 
@@ -50,14 +51,14 @@ def field_table(configs):
 
 
 def run_table(configs):
-    yield "| Run ID | Repeat | Passed | Pass rate | format_strict | Seconds | Tokens | Retries |"
-    yield "|---|---:|---:|---:|---:|---:|---:|---:|"
+    yield "| Run ID | Repeat | Passed | Pass rate | format_strict | Timer (s) | UTC span (s) | Tokens | Retries |"
+    yield "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
     for rows in configs.values():
         for i, r in enumerate(rows, 1):
             link = f"[{r['run_id']}](results/{r['run_id']}/summary.json)"
             yield (f"| {link} | {i} | {r['passed']}/{r['total']} | "
                    f"{r['pass_rate']:.1%} | {r['format_strict']:.1%} | {r['seconds']:.3f} | "
-                   f"{r['tokens']['totalTokenCount']} | {r['retries']} |")
+                   f"{utc_seconds(r):.3f} | {r['tokens']['totalTokenCount']} | {r['retries']} |")
 
 
 def paired_changes(configs):
@@ -78,6 +79,11 @@ def changes_table(configs):
         yield f"| {pair['model']} | {pair['repeat']} | {len(pair['fixed'])} | {failures} |"
 
 
+def utc_seconds(run):
+    delta = datetime.fromisoformat(run["ended"]) - datetime.fromisoformat(run["started"])
+    return round(delta.total_seconds(), 3)
+
+
 def comparison(manifest):
     configs = groups(manifest)
     models = manifest["models"]
@@ -89,6 +95,9 @@ def comparison(manifest):
                 raise ValueError(f"Incomplete configuration {model}/{prompt}")
             metrics[f"{model}/{prompt}"] = dict(
                 run_ids=[r["run_id"] for r in rows],
+                failures=sum(r["total"] - r["passed"] for r in rows),
+                field_misses={f: sum(r["total"] - r["field_correct"][f] for r in rows)
+                              for f in FIELDS},
                 mean_pass_percent=round(100 * mean(r["pass_rate"] for r in rows), 6),
                 mean_format_strict_percent=round(100 * mean(r["format_strict"] for r in rows), 6),
                 spread_pp=spread(rows))
@@ -104,14 +113,17 @@ def comparison(manifest):
     valid = [s for rows in configs.values() for s in rows]
     ids = {s["run_id"] for s in valid}
     invalid = [name for name in manifest["runs"] if name not in ids]
+    timing = {r["run_id"]: {"timer_seconds": r["seconds"], "utc_seconds": utc_seconds(r)}
+              for r in valid}
+    fastest = min((utc_seconds(r), r['run_id']) for r in valid)
     return dict(configs=metrics, prompt_gain_pp=gains, model_gap_pp=gaps,
                 paired_changes=list(paired_changes(configs)),
                 valid_runs=len(valid), invalid_runs=len(invalid), invalid_ids=invalid,
                 cases_scored=sum(s["total"] for s in valid),
                 retries=sum(s["retries"] for s in valid),
                 tokens=sum(s["tokens"]["totalTokenCount"] for s in valid),
-                fastest_seconds=min(s["seconds"] for s in valid),
-                under_two_minutes=sum(s["seconds"] < 120 for s in valid),
+                timing=timing, fastest_seconds=fastest[0], fastest_id=fastest[1],
+                under_two_minutes=sum(utc_seconds(s) < 120 for s in valid),
                 matrix_seconds=manifest["seconds"])
 
 

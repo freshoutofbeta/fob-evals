@@ -213,3 +213,54 @@ def test_minute_budget_spacing_and_reset(monkeypatch):
     for expected in [50, 52, 60.5, 62.5, 120.5]:
         pacer.wait()
         assert now[0] == expected
+
+
+def test_gate_accepts_fenced_correct_answers_at_full_threshold(saved, monkeypatch):
+    cases = read_cases(saved / "cases.jsonl")
+    rows = read_rows(saved / "raw.jsonl")
+    for row, case in zip(rows, cases):
+        row["text"] = "```json\n" + json.dumps(case["expected"]) + "\n```"
+    (saved / "raw.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    summary, _ = evaluate(saved)
+    assert summary["pass_rate"] == 1 and summary["format_strict"] == 0
+    monkeypatch.setattr(sys, "argv", ["evals", "--replay", str(saved), "--min-pass-rate", "1"])
+    assert run_evals.main() == 0
+
+
+def test_matrix_resume_repeats_only_the_invalid_configuration(tmp_path, monkeypatch):
+    from evals import matrix
+
+    case = read_cases(Path("cases/cases.jsonl"))[0]
+    monkeypatch.chdir(tmp_path)
+    for folder in ["cases", "prompts", "results/discovery"]:
+        Path(folder).mkdir(parents=True)
+    Path("cases/cases.jsonl").write_text(json.dumps(case) + "\n")
+    for name in ["v1", "v2"]:
+        Path(f"prompts/{name}.txt").write_text(name)
+    plan = dict(models=["offline"], prompt_order=["v1", "v1", "v2", "v2"],
+                stagger_s=0, concurrency=1, interval=0)
+    Path("results/discovery/m2_budget.json").write_text(json.dumps(plan))
+    Path("results/discovery/m2_pacing.json").write_text('{"settings": {}}')
+    path = Path("results/repeats.json")
+    monkeypatch.setattr(matrix.subprocess, "check_output", lambda *a, **kw: "offline")
+    monkeypatch.setenv("GEMINI_API_KEY", "offline")
+    calls = []
+
+    def answer(model, text, pace):
+        calls.append(text.splitlines()[0])
+        if len(calls) == 2:
+            raise models.RequestFailure("HTTP 503", [])
+        return {"text": "{}", "usage": {}}
+
+    monkeypatch.setattr(capture, "generate", answer)
+    monkeypatch.setattr(sys, "argv", ["matrix", "v1", "--manifest", str(path)])
+    with pytest.raises(SystemExit, match="Invalid capture"):
+        matrix.main()
+    matrix.main()
+    monkeypatch.setattr(sys, "argv", ["matrix", "v2", "--manifest", str(path)])
+    matrix.main()
+    manifest = json.loads(path.read_text())
+    assert calls == ["v1", "v1", "v1", "v2", "v2"]
+    assert len(manifest["runs"]) == 5 and "ended" in manifest
+    assert [evaluate(path.parent / run)[0]["valid"] for run in manifest["runs"]] == [
+        True, False, True, True, True]
