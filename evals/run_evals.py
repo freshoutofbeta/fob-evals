@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from .capture import capture
+from .capture import Pacer, capture
 from .report import evaluate, read_cases, render, save
 
 
@@ -19,12 +19,15 @@ def arguments():
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--interval", type=float, default=2.5, help="seconds between attempts")
+    parser.add_argument("--rpm", type=int, help="cap attempts per clock minute")
     parser.add_argument("--min-pass-rate", type=float, help="fraction from 0 to 1")
     args = parser.parse_args()
     if args.min_pass_rate is not None and not 0 <= args.min_pass_rate <= 1:
         parser.error("--min-pass-rate must be between 0 and 1")
     if min(args.runs, args.concurrency) < 1 or not 0 <= args.interval < float("inf"):
         parser.error("runs and concurrency must be positive, interval nonnegative")
+    if args.rpm is not None and args.rpm < 1:
+        parser.error("--rpm must be positive")
     if args.model and not re.fullmatch(r"[a-zA-Z0-9._-]+", args.model):
         parser.error("use a plain model ID")
     if args.model and not os.environ.get("GEMINI_API_KEY"):
@@ -37,10 +40,11 @@ def arguments():
 def main():
     args = arguments()
     cases = None if args.replay else read_cases(args.cases)
+    pacer = Pacer(args.interval, args.rpm)
     failed = False
     for _ in range(args.runs):
         folder = args.replay or capture(args.model, args.prompt, cases,
-                                        args.concurrency, args.interval)
+                                        args.concurrency, pacer=pacer)
         summary, verdicts = evaluate(folder)
         if not args.replay:
             save(folder, summary, verdicts)

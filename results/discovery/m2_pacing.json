@@ -1,0 +1,86 @@
+{
+  "utc": "2026-12-17T08:11:43.961561+00:00",
+  "first_baselines": {
+    "20261217T080733795990Z-gemini-3.5-flash-lite-v1": [
+      {
+        "error": "HTTP 429",
+        "backoff_s": 11.142,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 58.725,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 6.511,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 4.56,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 1.175,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 56.836,
+        "limits": [
+          15
+        ]
+      }
+    ],
+    "20261217T080735046267Z-gemini-3.1-flash-lite-v1": [
+      {
+        "error": "HTTP 429",
+        "backoff_s": 15.099,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 55.67,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 58.269,
+        "limits": [
+          15
+        ]
+      },
+      {
+        "error": "HTTP 429",
+        "backoff_s": 53.194,
+        "limits": [
+          15
+        ]
+      }
+    ]
+  },
+  "extra_probe_per_model": "m2_during_v1.json",
+  "note": "Backoff values point to a minute limit. Cap all v2 attempt starts per UTC minute across repeats. Start in a fresh quota window.",
+  "settings": {
+    "concurrency": 3,
+    "interval": 2.2,
+    "rpm": 15
+  }
+}

@@ -106,13 +106,13 @@ def test_runs_share_one_threshold(tmp_path, monkeypatch):
     monkeypatch.setattr(capture, "generate", responder)
     monkeypatch.setattr(run_evals, "arguments", lambda: Namespace(
         model="offline", prompt=Path("one.txt"), cases=Path("test.jsonl"),
-        replay=None, runs=2, concurrency=1, interval=0, min_pass_rate=0.5))
+        replay=None, rpm=None, runs=2, concurrency=1, interval=0, min_pass_rate=0.5))
     assert run_evals.main() == 1
     assert len(list(Path("results").glob("*/summary.json"))) == 2
 
 
 @pytest.mark.parametrize("flag, value", [("--concurrency", "0"), ("--runs", "-1"),
-                                          ("--interval", "nan"), ("--min-pass-rate", "90")])
+                                          ("--rpm", "0"), ("--interval", "nan"), ("--min-pass-rate", "90")])
 def test_bad_flags_are_rejected(monkeypatch, flag, value):
     monkeypatch.setattr(sys, "argv", ["evals", "--replay", "offline", flag, value])
     with pytest.raises(SystemExit) as exc:
@@ -198,3 +198,18 @@ def test_exhaustion_preserves_attempts_and_paces_retries(monkeypatch):
     assert len(starts) == models.MAX_ATTEMPTS
     assert len(failure.value.retries) == len(starts) - 1
     assert not failure.value.daily
+
+
+def test_minute_budget_spacing_and_reset(monkeypatch):
+    now = [50.0]
+
+    def advance(delay):
+        now[0] += delay
+
+    monkeypatch.setattr(capture.time, "sleep", advance)
+    monkeypatch.setattr(capture.time, "time", lambda: now[0])
+    monkeypatch.setattr(capture.time, "monotonic", lambda: now[0])
+    pacer = capture.Pacer(interval=2, rpm=2)
+    for expected in [50, 52, 60.5, 62.5, 120.5]:
+        pacer.wait()
+        assert now[0] == expected

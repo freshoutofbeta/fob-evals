@@ -45,3 +45,11 @@ The CI and replay checks use saved responses.
 
 The [retry check for Gemma 4 26B](m2_gemma.json) exhausted its attempts
 on the one-word probe. None of the discovery probes count as suite runs.
+
+Both first baselines encountered HTTP 429 responses. An [additional
+one-word check](m2_during_v1.json) used one more request per version.
+Both answered. The [observed limits and retry delays](m2_pacing.json)
+suggested a per-minute limit of 15, so we added a cap across all v2
+attempts, including retries, per model per clock minute. The provider
+may use different windows. The settings and any subsequent retries are
+in each run directory.
