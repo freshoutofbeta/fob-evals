@@ -25,3 +25,9 @@ run_id,model,prompt,valid,total,passed,pass_rate,format_strict,seconds,api_error
 20261217T081015592401Z-gemini-3.1-flash-lite-v1,gemini-3.1-flash-lite,v1,True,40,19,0.475,0.0,169.47,0
 20261217T085444870096Z-gemini-3.5-flash-lite-v1,gemini-3.5-flash-lite,v1,True,40,17,0.425,0.15,164.376,0
 20261217T085446479685Z-gemini-3.1-flash-lite-v1,gemini-3.1-flash-lite,v1,True,40,19,0.475,0.0,182.94,0
+20261217T090026068393Z-gemini-3.5-flash-lite-v2,gemini-3.5-flash-lite,v2,True,40,33,0.825,1.0,141.479,0
+20261217T090027318728Z-gemini-3.1-flash-lite-v2,gemini-3.1-flash-lite,v2,True,40,34,0.85,1.0,149.743,0
+20261217T163833791210Z-gemini-3.1-flash-lite-v2,gemini-3.1-flash-lite,v2,True,40,34,0.85,1.0,392.125,0
+20261217T163824280343Z-gemini-3.5-flash-lite-v2,gemini-3.5-flash-lite,v2,True,40,32,0.8,1.0,407.964,0
+20261217T164512251109Z-gemini-3.5-flash-lite-v2,gemini-3.5-flash-lite,v2,True,40,32,0.8,1.0,178.882,0
+20261217T164505919340Z-gemini-3.1-flash-lite-v2,gemini-3.1-flash-lite,v2,True,40,34,0.85,1.0,191.205,0

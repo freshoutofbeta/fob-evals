@@ -16,13 +16,13 @@ needs a package download.
 ```sh
 python -m pip install pytest
 python -m pytest -q
-python -m evals.run_evals --replay results/20261216T160036918957Z-gemini-3.5-flash-lite-v2 --min-pass-rate 0.80
+python -m evals.run_evals --replay results/20261217T090027318728Z-gemini-3.1-flash-lite-v2 --min-pass-rate 0.80
 ```
 
 Replay reads the saved tickets and raw replies, runs today's grader and
 prints the score, field accuracy and failure list. It leaves the original
 reports and [history](results/history.csv) untouched. The time and tokens
-are from the live capture. You should see [33 of 40 tickets pass](results/20261216T160036918957Z-gemini-3.5-flash-lite-v2/summary.json)
+are from the live capture. You should see [34 of 40 tickets pass](results/20261217T090027318728Z-gemini-3.1-flash-lite-v2/summary.json)
 and a successful gate at 80%.
 
 ## Run your first live eval
@@ -32,7 +32,7 @@ The runner uses only Python's standard library. Live calls consume API
 quota and may incur charges.
 
 ```sh
-python -m evals.run_evals --model gemini-3.5-flash-lite --prompt prompts/v2.txt
+python -m evals.run_evals --model gemini-3.1-flash-lite --prompt prompts/v2.txt --rpm 15
 ```
 
 The runner sends the prompt and one message per request. Labels stay local.
@@ -43,11 +43,11 @@ It saves each run under `results/<run_id>/`. Start with `summary.md`, then open
 ### See the bug
 
 ```sh
-python -m evals.show results/20261216T154820252911Z-gemini-3.5-flash-lite-v1 currency-unknown
+python -m evals.show results/20261217T080733795990Z-gemini-3.5-flash-lite-v1 currency-unknown
 ```
 
-Look at the raw reply. The Markdown fence would break a JSON parser. Inside
-it, the model picked EUR even though the customer gave no currency. Now
+The grader opens the Markdown fence and checks the values. The model
+picked EUR even though the customer gave no currency. Now
 search [the cases](cases/cases.jsonl) for `card-screenshot` and compare
 [the prompt edits](prompts/CHANGELOG.md). The [case-writing guide](CASES_GUIDE.md)
 explains how to make a new test from a failed one.
@@ -70,19 +70,29 @@ asks for a refund and gives no deadline.
 ```
 
 * **Rules** require one valid JSON object with exactly the expected fields.
-  A wrapper, duplicate field, wrong type or unknown enum fails the case.
+  We accept the object on its own or in one complete Markdown code block
+  with a `json` label or no label. Prose, multiple blocks, duplicate fields,
+  wrong types and unknown enum values fail the case.
 * **Exact matches** protect routing values and booleans. A JSON number may
   have a decimal point. A quoted number or a boolean fails the amount rule.
 * **Normalization** tolerates case and surrounding whitespace in order IDs.
   The reusable text helper also reads English number words. The numeric
   schema still requires the extractor to turn “fifty” into a number.
 
-A case needs every field and every rule to pass. Field accuracy shows
-which values matched across **all** tickets. An unreadable reply gets no
-field credit. The report can still show differences inside a Markdown
-fence as a diagnostic. Missing API replies count as failed cases. The gate uses
-the resulting rate, so a run with some API errors can still clear a low enough threshold.
-A total API outage always fails.
+A case passes when every field matches and the object meets the schema.
+Field accuracy counts correct values across all tickets. An unreadable reply
+gets no field credit.
+
+**`format_strict`** is the fraction of replies that parse directly as a
+JSON object without a wrapper. Whitespace around the object is fine.
+A fenced object with all the right values passes with `format_strict=false`.
+A raw object with the wrong order ID fails with `format_strict=true`.
+Only the case pass rate enters the threshold calculation.
+
+**One API error invalidates the run.** The CLI logs the attempt, marks it
+invalid in the report and history, and exits nonzero even with a threshold
+of zero. Rerun that configuration once the service is available. A retry
+that eventually succeeds is fine. An empty model answer is a grading failure.
 
 ## Compare and gate
 
@@ -93,12 +103,13 @@ without changing this comparison. To collect new measurements, use
 `--runs 3` for each model and prompt.
 
 ```sh
-python -m evals.run_evals --model gemma-4-26b-a4b-it --prompt prompts/v1.txt \
-  --cases cases/cases.jsonl --runs 3 --concurrency 10 --interval 2.4
+python -m evals.run_evals --model gemini-3.1-flash-lite --prompt prompts/v1.txt \
+  --cases cases/cases.jsonl --runs 3 --concurrency 3 --interval 2.2 --rpm 15
 ```
 
-`--concurrency` caps simultaneous requests. `--interval` spaces new starts
-in seconds. The client retries transient errors with exponential backoff
+`--concurrency` caps simultaneous requests. `--interval` spaces attempts,
+including retries, in seconds. `--rpm` limits starts per clock minute across
+repeats. The client retries transient errors with exponential backoff
 and jitter. It also checks for a retry delay in a quota error.
 Increase the interval if you hit rate limits. The
 [recorded models](results/discovery/README.md) use temperature zero and
@@ -106,11 +117,28 @@ minimal thinking.
 
 `--min-pass-rate` takes a fraction. Equality passes. Each repeated run must
 clear the threshold. See [the recorded terminal session](results/ci_gate_demo.txt)
-for both exits at the same threshold. An [earlier replay](results/arena/ci_gate_with_timeouts.txt)
-shows how timeouts affect the gate. [CI](.github/workflows/evals.yml)
+for both exits at the same threshold. [CI](.github/workflows/evals.yml)
 always runs the offline tests. It uses a live gate when the secret is
 available and replays a pinned run otherwise. Replay checks the grader.
 Testing a new prompt needs fresh model replies.
+
+### Reproduce the full comparison
+
+The [model selection notes](results/discovery/README.md) explain the
+budget. Check your quota first. For the same live experiment, use a fresh
+manifest name for both commands. Review the baseline failures between them.
+
+```sh
+python -m evals.matrix v1 --manifest results/my-matrix.json
+python -m evals.matrix v2 --manifest results/my-matrix.json
+```
+
+The [plan](results/discovery/m2_budget.json) sets the models, repeats and
+pacing. The [v2 limits](results/discovery/m2_pacing.json) reflect observed
+throttling. If an API request fails, check quota and resume that phase with
+the same command. Completed valid repeats stay in place. End-to-end time
+includes the review between phases. The tutorial tables stay pinned to
+`results/matrix.json`.
 
 ## Adapt it
 

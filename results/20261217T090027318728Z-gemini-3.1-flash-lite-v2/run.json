@@ -1,0 +1,19 @@
+{
+  "run_id": "20261217T090027318728Z-gemini-3.1-flash-lite-v2",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "v2",
+  "settings": {
+    "temperature": 0,
+    "thinkingConfig": {
+      "thinkingLevel": "MINIMAL"
+    }
+  },
+  "concurrency": 3,
+  "interval": 2.2,
+  "rpm": 15,
+  "max_attempts": 14,
+  "daily_limit": false,
+  "started": "2026-12-17T09:00:27.318697+00:00",
+  "ended": "2026-12-17T16:38:33.787554+00:00",
+  "seconds": 149.743
+}

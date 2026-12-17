@@ -1,153 +1,147 @@
-# Support-ticket triage results
+# What changed when we gave the model the shop rules?
 
-**V2 improved the mean pass rate on every model.** The gains were
-77.50 percentage points (pp) on Gemini 3.5 Flash-Lite, 86.67 pp on
-Gemma 4 and 85.00 pp on Gemini 3.1 Flash-Lite.
+**On these tickets, the prompt mattered far more than the model.**
+V2 lifted the mean pass rate by **37.50 percentage points** on
+Gemini 3.1 Flash-Lite and **36.67 points** on Gemini 3.5 Flash-Lite.
+Changing models moved the mean by 3.33 points on v1 and
+4.17 points on v2. Both gaps fell short of the 10-point target.
 
-The most visible change was getting a response the parser could read.
-Every v2 reply arrived without Markdown fences. The revised prompt also
-changed the routing instructions, so these runs cannot isolate the effect
-of any one edit.
+## Pass rate and raw JSON compliance
 
-## Case pass rate
+| Model | Prompt | Mean pass rate | format_strict | Pass range | Spread | Within 5 pp |
+|---|---|---:|---:|---:|---:|---|
+| gemini-3.1-flash-lite | v1 | 47.50% | 0.00% | 47.5%–47.5% | 0.0 pp | PASS |
+| gemini-3.1-flash-lite | v2 | 85.00% | 100.00% | 85.0%–85.0% | 0.0 pp | PASS |
+| gemini-3.5-flash-lite | v1 | 44.17% | 13.33% | 42.5%–45.0% | 2.5 pp | PASS |
+| gemini-3.5-flash-lite | v2 | 80.83% | 100.00% | 80.0%–82.5% | 2.5 pp | PASS |
 
-| Model | Prompt | Mean | Min–max | Spread | Within 5 pp |
-|---|---|---:|---:|---:|---|
-| gemini-3.5-flash-lite | v1 | 5.00% | 0.0%–10.0% | 10.0 pp | FAIL |
-| gemini-3.5-flash-lite | v2 | 82.50% | 80.0%–85.0% | 5.0 pp | PASS |
-| gemma-4-26b-a4b-it | v1 | 0.00% | 0.0%–0.0% | 0.0 pp | PASS |
-| gemma-4-26b-a4b-it | v2 | 86.67% | 85.0%–90.0% | 5.0 pp | PASS |
-| gemini-3.1-flash-lite | v1 | 0.00% | 0.0%–0.0% | 0.0 pp | PASS |
-| gemini-3.1-flash-lite | v2 | 85.00% | 85.0%–85.0% | 0.0 pp | PASS |
+The [matrix](results/matrix.json) contains **12 valid runs** covering
+480 ticket responses. The fresh matrix had **0 invalid runs**.
+An API error after retries invalidates the entire run, including for CI.
+A successful retry counts as a reply. The [history](results/history.csv)
+also labels 10 older completed runs invalid. The 6
+[interrupted captures](results/arena/interrupted/summary.json) have no scores.
+All earlier recordings stay outside these means.
 
-**Stability · FAIL.** Only Gemini 3.5 Flash-Lite on v1 exceeded the limit.
-Its best and worst scores differed by 10.0 pp.
+Each case needs the correct shape and every field right under the
+[shop policy](cases/POLICY.md). One Markdown JSON block is accepted.
+Prose and multiple objects fail. **format_strict** measures how often the
+reply already parses as a bare JSON object, regardless of field values.
+It never affects the pass rate. In the [first 3.1 baseline](results/20261217T080735046267Z-gemini-3.1-flash-lite-v1/summary.md),
+40 replies were fenced and 19 passed. On [3.5](results/20261217T080733795990Z-gemini-3.5-flash-lite-v1/summary.md),
+`return-not-refund` failed in raw JSON because the order ID disappeared and
+the model requested a human. [Every new v1 miss](tests/test_recordings.py)
+contained a field difference.
 
-**Separation and improvement · FAIL.** The largest gap between model
-means was 5.00 pp on v1 and 4.17 pp on v2. Both fell short of the 10 pp
-target. The additional model did not widen either gap.
+Means weight repeats equally. Spread is the highest pass rate minus the
+lowest in percentage points (pp). Every configuration met the 5 pp spread target.
+See the [calculated gains, gaps and timing](results/comparison/summary.json).
 
-The [original matrix](results/matrix.json) compared Gemma 4 and Gemini 3.5
-Flash-Lite. Both tied on the first repetition of both prompts. We then added
-[Gemini 3.1 Flash-Lite](results/extra.json) as an exploratory comparison.
-All runs are shown. Every model used the same frozen inputs and grader.
-
-## Field accuracy
+## Which decisions changed?
 
 | Model | Prompt | intent | order_id | amount | currency | urgency | needs_human |
 |---|---|---:|---:|---:|---:|---:|---:|
-| gemini-3.5-flash-lite | v1 | 10.00% | 10.83% | 10.83% | 10.83% | 9.17% | 6.67% |
-| gemini-3.5-flash-lite | v2 | 96.67% | 99.17% | 99.17% | 95.83% | 90.83% | 96.67% |
-| gemma-4-26b-a4b-it | v1 | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| gemma-4-26b-a4b-it | v2 | 91.67% | 94.17% | 94.17% | 94.17% | 89.17% | 94.17% |
-| gemini-3.1-flash-lite | v1 | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| gemini-3.1-flash-lite | v1 | 97.50% | 100.00% | 100.00% | 97.50% | 75.00% | 57.50% |
 | gemini-3.1-flash-lite | v2 | 97.50% | 100.00% | 100.00% | 97.50% | 92.50% | 97.50% |
+| gemini-3.5-flash-lite | v1 | 89.17% | 95.00% | 100.00% | 97.50% | 85.00% | 66.67% |
+| gemini-3.5-flash-lite | v2 | 97.50% | 100.00% | 99.17% | 95.00% | 91.67% | 97.50% |
 
-## Wall time and tokens
+Human handoff was the largest source of baseline mistakes on both models.
+Across repeats, [missed or unnecessary handoffs](results/comparison/summary.json)
+fell from 51 to 3 on 3.1 and from 40 to 3 on 3.5. On 3.5, currency errors
+rose from 3 to 6. A higher overall score can hide a worse individual field.
 
-**Speed · FAIL.** The fastest complete run took **105.506 s**, within
-the 120 s limit. The matrix took **1,415.746 s**, over the 1,200 s limit.
-The additional comparison ran for 824.070 s entirely within that window.
+Each field uses all tickets as its denominator. A correct value still earns
+field credit when a different value loses the case. An unreadable reply
+earns no field credit.
 
-| Model | Prompt | Run | Passed | Rate | Seconds | Tokens | Fenced | Fence only | API errors |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| gemini-3.5-flash-lite | v1 | [1](results/20261216T155117792591Z-gemini-3.5-flash-lite-v1/summary.json) | 0/40 | 0.0% | 167.479 | 6588 | 37 | 17 | 1 |
-| gemini-3.5-flash-lite | v1 | [2](results/20261216T155706272494Z-gemini-3.5-flash-lite-v1/summary.json) | 4/40 | 10.0% | 210.643 | 6721 | 33 | 15 | 0 |
-| gemini-3.5-flash-lite | v1 | [3](results/20261216T160317869234Z-gemini-3.5-flash-lite-v1/summary.json) | 2/40 | 5.0% | 108.801 | 6747 | 36 | 15 | 0 |
-| gemini-3.5-flash-lite | v2 | [1](results/20261216T155405276193Z-gemini-3.5-flash-lite-v2/summary.json) | 34/40 | 85.0% | 180.993 | 13083 | 0 | 0 | 1 |
-| gemini-3.5-flash-lite | v2 | [2](results/20261216T160036918957Z-gemini-3.5-flash-lite-v2/summary.json) | 33/40 | 82.5% | 160.948 | 13411 | 0 | 0 | 0 |
-| gemini-3.5-flash-lite | v2 | [3](results/20261216T160506673849Z-gemini-3.5-flash-lite-v2/summary.json) | 32/40 | 80.0% | 145.978 | 13407 | 0 | 0 | 0 |
-| gemma-4-26b-a4b-it | v1 | [1](results/20261216T155117791979Z-gemma-4-26b-a4b-it-v1/summary.json) | 0/40 | 0.0% | 283.704 | 6070 | 36 | 8 | 4 |
-| gemma-4-26b-a4b-it | v1 | [2](results/20261216T155942991138Z-gemma-4-26b-a4b-it-v1/summary.json) | 0/40 | 0.0% | 190.421 | 6143 | 36 | 8 | 4 |
-| gemma-4-26b-a4b-it | v1 | [3](results/20261216T160654517367Z-gemma-4-26b-a4b-it-v1/summary.json) | 0/40 | 0.0% | 287.760 | 6419 | 38 | 10 | 2 |
-| gemma-4-26b-a4b-it | v2 | [1](results/20261216T155601500180Z-gemma-4-26b-a4b-it-v2/summary.json) | 34/40 | 85.0% | 221.486 | 12168 | 0 | 0 | 3 |
-| gemma-4-26b-a4b-it | v2 | [2](results/20261216T160253415607Z-gemma-4-26b-a4b-it-v2/summary.json) | 34/40 | 85.0% | 241.090 | 12182 | 0 | 0 | 3 |
-| gemma-4-26b-a4b-it | v2 | [3](results/20261216T161142280699Z-gemma-4-26b-a4b-it-v2/summary.json) | 36/40 | 90.0% | 191.249 | 12840 | 0 | 0 | 1 |
-| gemini-3.1-flash-lite | v1 | [1](results/20261216T160036704506Z-gemini-3.1-flash-lite-v1/summary.json) | 0/40 | 0.0% | 180.860 | 6774 | 40 | 19 | 0 |
-| gemini-3.1-flash-lite | v1 | [2](results/20261216T160547116341Z-gemini-3.1-flash-lite-v1/summary.json) | 0/40 | 0.0% | 120.538 | 6774 | 40 | 19 | 0 |
-| gemini-3.1-flash-lite | v1 | [3](results/20261216T160953247018Z-gemini-3.1-flash-lite-v1/summary.json) | 0/40 | 0.0% | 105.506 | 6774 | 40 | 19 | 0 |
-| gemini-3.1-flash-lite | v2 | [1](results/20261216T160337568787Z-gemini-3.1-flash-lite-v2/summary.json) | 34/40 | 85.0% | 129.544 | 13168 | 0 | 0 | 0 |
-| gemini-3.1-flash-lite | v2 | [2](results/20261216T160747658341Z-gemini-3.1-flash-lite-v2/summary.json) | 34/40 | 85.0% | 125.585 | 13168 | 0 | 0 | 0 |
-| gemini-3.1-flash-lite | v2 | [3](results/20261216T161138757726Z-gemini-3.1-flash-lite-v2/summary.json) | 34/40 | 85.0% | 162.010 | 13168 | 0 | 0 | 0 |
-
-**19 of 720 ticket requests** exhausted their retries. These remained
-in the denominator as failures. Token totals include only reported usage. See the
-[aggregate check](results/comparison/summary.json) and
-[run history](results/history.csv). To rebuild the tables offline, run
-`python -m evals.compare`.
-
-## Read the failures
-
-**A parser can hide a second bug.** In [the first Flash-Lite 3.5 baseline](results/20261216T155117792591Z-gemini-3.5-flash-lite-v1/summary.md),
-37 replies had Markdown wrappers. In 17 the wrapper was the only defect.
-Open `currency-unknown` in that run. An extra debit of 23.50 became EUR,
-and the ticket was escalated. The [first v2 run](results/20261216T155405276193Z-gemini-3.5-flash-lite-v2/summary.md)
-returned plain JSON, left currency null and kept the ticket automated.
-For `return-not-refund`, v1 lost the order ID and v2 kept it.
-
-**Identical scores can hide a model difference.** On their second v1 runs,
-[Gemma](results/20261216T155942991138Z-gemma-4-26b-a4b-it-v1/summary.json)
-and [Flash-Lite 3.1](results/20261216T160547116341Z-gemini-3.1-flash-lite-v1/summary.json)
-both scored zero. The wrapper was the only defect in 8 Gemma replies
-and 19 Flash-Lite replies. Gemma also lost 4 requests to API errors.
-The wrapper check helps explain what to fix. It never gives a case credit.
-
-**Temperature zero still varied.** Compare the [first Gemini 3.5 Flash-Lite run](results/20261216T155117792591Z-gemini-3.5-flash-lite-v1/summary.md) with its
-[second v1 run](results/20261216T155706272494Z-gemini-3.5-flash-lite-v1/summary.md).
-The score moved from 0/40 to 4/40. The replies to `euro-comma`, `chat-log`
-and `mistyped-id` had the right values both times. On the second run they
-arrived without fences. The other new pass, `fifty-quid`, had timed out
-on the first run. A single score mixes formatting, field quality and API
-availability.
-
-**Look past the headline gain.** For `slow-dispute`, the first Flash-Lite
-3.5 baseline correctly requested a human inside a fenced object. The first
-v2 run produced clean JSON but missed the handoff. Both failed under strict
-grading. Gemma had a similar issue with `never-mind`. Compare the
-[baseline](results/20261216T155117791979Z-gemma-4-26b-a4b-it-v1/summary.md)
-and [revision](results/20261216T155601500180Z-gemma-4-26b-a4b-it-v2/summary.md).
-Both models also gave `legal-letter` high urgency on their first v2 run.
-This shop escalates a legal threat to a person and keeps normal urgency
-when no immediate action is required.
-
-**A stable score can hide changing failures.** The
-[first](results/20261216T155601500180Z-gemma-4-26b-a4b-it-v2/summary.md)
-and [second](results/20261216T160253415607Z-gemma-4-26b-a4b-it-v2/summary.md)
-Gemma v2 runs both scored 34/40. The first lost `card-screenshot` and
-`guest-checkout` to API errors. The next got those right but lost
-`postcode` and `cutoff` to API errors. The pass rate alone hides that swap.
+* **An invented currency.** On `currency-unknown`, the customer reported an
+  extra debit of 23.50 without a currency. The first [3.1 baseline](results/20261217T080735046267Z-gemini-3.1-flash-lite-v1/summary.md)
+  guessed USD. The first [3.5 baseline](results/20261217T080733795990Z-gemini-3.5-flash-lite-v1/summary.md) guessed EUR.
+  [3.1 v2](results/20261217T090027318728Z-gemini-3.1-flash-lite-v2/summary.md) and [3.5 v2](results/20261217T090026068393Z-gemini-3.5-flash-lite-v2/summary.md) both kept the amount and left the
+  currency null.
+* **A missing ID.** In `quiet-manager`, the customer wanted a supervisor
+  about the packaging on FOB-40486. [3.5 v1](results/20261217T080733795990Z-gemini-3.5-flash-lite-v1/summary.md) returned null for the ID.
+  [V2](results/20261217T090026068393Z-gemini-3.5-flash-lite-v2/summary.md) kept it. Read the [prompt change log](prompts/CHANGELOG.md)
+  for the cases behind each instruction.
+* **A new routing error.** On `slow-dispute`, a bank was already
+  investigating a double charge. [3.1 v1](results/20261217T080735046267Z-gemini-3.1-flash-lite-v1/summary.md) correctly set
+  `needs_human` to true. [V2](results/20261217T090027318728Z-gemini-3.1-flash-lite-v2/summary.md) changed it to false. The customer
+  could wait, but the bank dispute still required a person.
+* **Same score, different risk.** The [second](results/20261217T163824280343Z-gemini-3.5-flash-lite-v2/summary.md)
+  and [third](results/20261217T164512251109Z-gemini-3.5-flash-lite-v2/summary.md)
+  3.5 v2 runs both scored 80.0%. The third got the urgency of `chargeback`
+  right but doubled the amount on `twice`. The customer disputed one
+  excess charge of USD 18.25. The model returned 36.50.
 
 ### Regressions by repeat
 
-Every ticket that passed v1 also passed v2 in the corresponding repeat.
-Very few v1 replies passed, so this check has limited power.
+| Model | Repeat | Newly passing | Newly failing |
+|---|---:|---:|---|
+| gemini-3.1-flash-lite | 1 | 17 | `hacked`, `slow-dispute` |
+| gemini-3.1-flash-lite | 2 | 17 | `hacked`, `slow-dispute` |
+| gemini-3.1-flash-lite | 3 | 17 | `hacked`, `slow-dispute` |
+| gemini-3.5-flash-lite | 1 | 19 | `drop-off`, `hacked`, `slow-dispute`, `split-shipment` |
+| gemini-3.5-flash-lite | 2 | 19 | `drop-off`, `hacked`, `no-receipt`, `slow-dispute`, `split-shipment` |
+| gemini-3.5-flash-lite | 3 | 19 | `drop-off`, `hacked`, `slow-dispute`, `split-shipment` |
 
-## How to read the tables
+Each row pairs the same model and repeat number. A new failure passed v1
+and failed v2. Pairing helps locate individual changes. It cannot isolate
+a single prompt edit or rule out model variation.
 
-* Each cell in the comparison uses the same [40 tickets](cases/cases.jsonl)
-  and [policy](cases/POLICY.md). The [seed runs](prompts/CHANGELOG.md)
-  informed v2 and the 12 additional tickets. They are in the history and
-  excluded from the fixed-suite comparison. This is a regression suite
-  shaped by observed errors. It cannot estimate accuracy on unseen mail.
-* Every model alternated v1 and v2, starting with v1. The model streams ran
-  concurrently. Temperature was 0 with minimal thinking, up to 6 requests
-  in flight per model and 2.1 seconds between new starts. Backoff and
-  retries count toward elapsed time. The script sent each ticket separately.
-* A pass requires a raw JSON object with every field right. Each field's
-  denominator includes all tickets. Unparseable replies and exhausted
-  requests earn no credit. **Fence only** is the subset of fenced replies
-  that would pass if unwrapped. It is a diagnostic added after the initial
-  runs. The pass rule stayed fixed.
-* Each mean gives the runs equal weight. Spread is the best rate minus
-  the worst, in percentage points (pp). The stability limit is 5 pp.
-  Model gaps compare means on the same prompt. Paired comparisons use
-  matching repeat numbers within one model.
-* Run links point to the source summaries. Time is wall time in seconds
-  from capture, including pacing and waits. The token total sums the API's
-  `totalTokenCount` for replies with usage metadata. Requests that failed
-  without metadata have unknown cost. No price estimate is implied.
-* [The CI example](results/ci_gate_demo.txt) uses the second Flash-Lite 3.5
-  pair. Both runs received every reply. A separate [first-pair replay](results/ci_gate_with_timeouts.txt)
-  shows how timeouts count. Both use an illustrative 80% floor.
-  The [offline checks](results/verification/summary.json) include the process
-  exits. No hosted workflow was triggered.
+## Time, retries and token usage
+
+**Speed target missed.** The fastest fresh suite took **149.541 s** by UTC
+timestamps. None finished in under 120 seconds. The shortest process
+timer was **141.479 s**. An [earlier valid suite](results/20261216T160953247018Z-gemini-3.1-flash-lite-v1/summary.json)
+took 105.506 s with different pacing and stays outside this comparison.
+The full [matrix](results/matrix.json) spanned **34,787.193 s**
+from the recorded UTC start to the end of the last phase, including
+pacing, retries and review between prompts. It exceeded 1,200 seconds.
+
+| Run ID | Repeat | Passed | Pass rate | format_strict | Timer (s) | UTC span (s) | Tokens | Retries |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [20261217T080735046267Z-gemini-3.1-flash-lite-v1](results/20261217T080735046267Z-gemini-3.1-flash-lite-v1/summary.json) | 1 | 19/40 | 47.5% | 0.0% | 158.043 | 158.043 | 6774 | 4 |
+| [20261217T081015592401Z-gemini-3.1-flash-lite-v1](results/20261217T081015592401Z-gemini-3.1-flash-lite-v1/summary.json) | 2 | 19/40 | 47.5% | 0.0% | 169.470 | 2668.384 | 6774 | 7 |
+| [20261217T085446479685Z-gemini-3.1-flash-lite-v1](results/20261217T085446479685Z-gemini-3.1-flash-lite-v1/summary.json) | 3 | 19/40 | 47.5% | 0.0% | 182.940 | 182.940 | 6774 | 5 |
+| [20261217T090027318728Z-gemini-3.1-flash-lite-v2](results/20261217T090027318728Z-gemini-3.1-flash-lite-v2/summary.json) | 1 | 34/40 | 85.0% | 100.0% | 149.743 | 27486.469 | 13168 | 4 |
+| [20261217T163833791210Z-gemini-3.1-flash-lite-v2](results/20261217T163833791210Z-gemini-3.1-flash-lite-v2/summary.json) | 2 | 34/40 | 85.0% | 100.0% | 392.125 | 392.125 | 13168 | 9 |
+| [20261217T164505919340Z-gemini-3.1-flash-lite-v2](results/20261217T164505919340Z-gemini-3.1-flash-lite-v2/summary.json) | 3 | 34/40 | 85.0% | 100.0% | 191.205 | 3735.066 | 13168 | 11 |
+| [20261217T080733795990Z-gemini-3.5-flash-lite-v1](results/20261217T080733795990Z-gemini-3.5-flash-lite-v1/summary.json) | 1 | 18/40 | 45.0% | 12.5% | 149.541 | 149.541 | 6744 | 7 |
+| [20261217T081005839752Z-gemini-3.5-flash-lite-v1](results/20261217T081005839752Z-gemini-3.5-flash-lite-v1/summary.json) | 2 | 18/40 | 45.0% | 12.5% | 177.608 | 2676.522 | 6743 | 8 |
+| [20261217T085444870096Z-gemini-3.5-flash-lite-v1](results/20261217T085444870096Z-gemini-3.5-flash-lite-v1/summary.json) | 3 | 17/40 | 42.5% | 15.0% | 164.376 | 164.376 | 6738 | 4 |
+| [20261217T090026068393Z-gemini-3.5-flash-lite-v2](results/20261217T090026068393Z-gemini-3.5-flash-lite-v2/summary.json) | 1 | 33/40 | 82.5% | 100.0% | 141.479 | 27478.206 | 13406 | 6 |
+| [20261217T163824280343Z-gemini-3.5-flash-lite-v2](results/20261217T163824280343Z-gemini-3.5-flash-lite-v2/summary.json) | 2 | 32/40 | 80.0% | 100.0% | 407.964 | 407.964 | 13407 | 4 |
+| [20261217T164512251109Z-gemini-3.5-flash-lite-v2](results/20261217T164512251109Z-gemini-3.5-flash-lite-v2/summary.json) | 3 | 32/40 | 80.0% | 100.0% | 178.882 | 3722.742 | 13408 | 5 |
+
+The timer is Python's monotonic performance counter. UTC span subtracts
+each run's start timestamp from its end timestamp. They diverged sharply
+on the second v1 repeat and the first and third v2 repeats. For example, the
+[first 3.1 v2 run](results/20261217T090027318728Z-gemini-3.1-flash-lite-v2/summary.md) recorded 149.743 s on its timer
+and 27,486.469 s between timestamps. The logs do not establish why.
+We kept both readings. The matrix duration cannot be attributed to API
+latency alone.
+
+Valid runs recorded 74 retries and 120,272 total tokens. Tokens sum
+`totalTokenCount` from returned usage metadata. They cannot establish
+a billed cost or usage on unsuccessful attempts.
+
+## Scope and reproducibility
+
+* Both versions answered the [model checks](results/discovery/README.md).
+  The higher-capacity candidates we checked lacked demonstrated quota or
+  reliable access for this experiment. These results compare two versions
+  in one family. They support no broader ranking.
+* We froze the [40 synthetic tickets](cases/cases.jsonl) across repeats.
+  The 12 failure-derived cases and v2 draw on earlier mistakes. This is a
+  regression suite. Measure generalization separately on unseen tickets.
+* Each model received one ticket per request at temperature zero with
+  minimal thinking. The two streams ran concurrently. All v1 repeats ran
+  before v2. We reduced concurrency from 4 to 3 per model and added
+  [a minute cap](results/discovery/m2_pacing.json) after observing throttling.
+  Prompt order and changing service conditions are possible confounders.
+* Rebuild the tables offline with `python -m evals.compare`. The
+  [gate replay](results/ci_gate_demo.txt) uses the first 3.1 pair at the
+  same 80% floor. [Verification](results/verification/summary.json)
+  includes replay checks, actual exit codes and local tests. No hosted
+  workflow was triggered.

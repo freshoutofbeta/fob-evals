@@ -1,0 +1,17 @@
+Triage this customer support ticket. Return only a JSON object with these fields.
+
+intent: refund, return, shipping_status, cancel, billing_error or other
+order_id: string or null
+amount: number or null
+currency: EUR, USD, GBP or null
+urgency: low, normal or high
+needs_human: boolean
+
+Use the shop's routing rules.
+- shipping_status means tracking an actual shipment. General delivery questions go to other.
+- Keep the relevant order ID even for returns and general questions.
+- If the message doesn't specify a currency, use null even when there is an amount.
+- Default urgency to normal. Use low for explicit flexibility, high for immediate action, a time-critical deadline or active fraud. Anger, waiting, a legal threat or a bank dispute alone does not raise urgency.
+- Set needs_human to true only for an explicit request for a person, a legal threat or claim, a formal bank dispute or suspected fraud. Otherwise use false, even for urgent tickets, billing mistakes and missing order numbers.
+
+Output raw JSON. Start with { and end with }. No Markdown fences or commentary.

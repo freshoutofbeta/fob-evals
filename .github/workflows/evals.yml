@@ -27,7 +27,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$GEMINI_API_KEY" ]; then
-            python -m evals.run_evals --model gemini-3.5-flash-lite --prompt prompts/v2.txt --min-pass-rate 0.80
+            python -m evals.run_evals --model gemini-3.1-flash-lite --prompt prompts/v2.txt --rpm 15 --min-pass-rate 0.80
           else
-            python -m evals.run_evals --replay results/20261216T160036918957Z-gemini-3.5-flash-lite-v2 --min-pass-rate 0.80
+            python -m evals.run_evals --replay results/20261217T090027318728Z-gemini-3.1-flash-lite-v2 --min-pass-rate 0.80
           fi

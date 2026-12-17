@@ -17,8 +17,20 @@
     "20261217T081005839752Z-gemini-3.5-flash-lite-v1",
     "20261217T081015592401Z-gemini-3.1-flash-lite-v1",
     "20261217T085444870096Z-gemini-3.5-flash-lite-v1",
-    "20261217T085446479685Z-gemini-3.1-flash-lite-v1"
+    "20261217T085446479685Z-gemini-3.1-flash-lite-v1",
+    "20261217T090026068393Z-gemini-3.5-flash-lite-v2",
+    "20261217T090027318728Z-gemini-3.1-flash-lite-v2",
+    "20261217T163833791210Z-gemini-3.1-flash-lite-v2",
+    "20261217T163824280343Z-gemini-3.5-flash-lite-v2",
+    "20261217T164512251109Z-gemini-3.5-flash-lite-v2",
+    "20261217T164505919340Z-gemini-3.1-flash-lite-v2"
   ],
   "commit": "dc318da758493cd04b543f072d7e6f7211585674",
-  "started": "2026-12-17T08:07:33.795396+00:00"
+  "started": "2026-12-17T08:07:33.795396+00:00",
+  "phase_commits": {
+    "v1": "dc318da758493cd04b543f072d7e6f7211585674",
+    "v2": "27e83bf5a20cbdcec3961fa76fe16fd23786988a"
+  },
+  "ended": "2026-12-17T17:47:20.988704+00:00",
+  "seconds": 34787.193
 }

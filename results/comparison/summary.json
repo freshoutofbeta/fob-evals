@@ -1,0 +1,337 @@
+{
+  "configs": {
+    "gemini-3.5-flash-lite/v1": {
+      "run_ids": [
+        "20261217T080733795990Z-gemini-3.5-flash-lite-v1",
+        "20261217T081005839752Z-gemini-3.5-flash-lite-v1",
+        "20261217T085444870096Z-gemini-3.5-flash-lite-v1"
+      ],
+      "failures": 67,
+      "field_misses": {
+        "intent": 13,
+        "order_id": 6,
+        "amount": 0,
+        "currency": 3,
+        "urgency": 18,
+        "needs_human": 40
+      },
+      "mean_pass_percent": 44.166667,
+      "mean_format_strict_percent": 13.333333,
+      "spread_pp": 2.5
+    },
+    "gemini-3.5-flash-lite/v2": {
+      "run_ids": [
+        "20261217T090026068393Z-gemini-3.5-flash-lite-v2",
+        "20261217T163824280343Z-gemini-3.5-flash-lite-v2",
+        "20261217T164512251109Z-gemini-3.5-flash-lite-v2"
+      ],
+      "failures": 23,
+      "field_misses": {
+        "intent": 3,
+        "order_id": 0,
+        "amount": 1,
+        "currency": 6,
+        "urgency": 10,
+        "needs_human": 3
+      },
+      "mean_pass_percent": 80.833333,
+      "mean_format_strict_percent": 100.0,
+      "spread_pp": 2.5
+    },
+    "gemini-3.1-flash-lite/v1": {
+      "run_ids": [
+        "20261217T080735046267Z-gemini-3.1-flash-lite-v1",
+        "20261217T081015592401Z-gemini-3.1-flash-lite-v1",
+        "20261217T085446479685Z-gemini-3.1-flash-lite-v1"
+      ],
+      "failures": 63,
+      "field_misses": {
+        "intent": 3,
+        "order_id": 0,
+        "amount": 0,
+        "currency": 3,
+        "urgency": 30,
+        "needs_human": 51
+      },
+      "mean_pass_percent": 47.5,
+      "mean_format_strict_percent": 0.0,
+      "spread_pp": 0.0
+    },
+    "gemini-3.1-flash-lite/v2": {
+      "run_ids": [
+        "20261217T090027318728Z-gemini-3.1-flash-lite-v2",
+        "20261217T163833791210Z-gemini-3.1-flash-lite-v2",
+        "20261217T164505919340Z-gemini-3.1-flash-lite-v2"
+      ],
+      "failures": 18,
+      "field_misses": {
+        "intent": 3,
+        "order_id": 0,
+        "amount": 0,
+        "currency": 3,
+        "urgency": 9,
+        "needs_human": 3
+      },
+      "mean_pass_percent": 85.0,
+      "mean_format_strict_percent": 100.0,
+      "spread_pp": 0.0
+    }
+  },
+  "prompt_gain_pp": {
+    "gemini-3.5-flash-lite": 36.666667,
+    "gemini-3.1-flash-lite": 37.5
+  },
+  "model_gap_pp": {
+    "v1": 3.333333,
+    "v2": 4.166667
+  },
+  "paired_changes": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "repeat": 1,
+      "v1": "20261217T080735046267Z-gemini-3.1-flash-lite-v1",
+      "v2": "20261217T090027318728Z-gemini-3.1-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "card-screenshot",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "mistyped-id",
+        "polite-stop",
+        "postcode",
+        "receipt-math",
+        "return-not-refund",
+        "shipping-zone",
+        "size-chart",
+        "twice",
+        "wrong-price"
+      ],
+      "regressions": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "repeat": 2,
+      "v1": "20261217T081015592401Z-gemini-3.1-flash-lite-v1",
+      "v2": "20261217T163833791210Z-gemini-3.1-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "card-screenshot",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "mistyped-id",
+        "polite-stop",
+        "postcode",
+        "receipt-math",
+        "return-not-refund",
+        "shipping-zone",
+        "size-chart",
+        "twice",
+        "wrong-price"
+      ],
+      "regressions": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "repeat": 3,
+      "v1": "20261217T085446479685Z-gemini-3.1-flash-lite-v1",
+      "v2": "20261217T164505919340Z-gemini-3.1-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "card-screenshot",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "mistyped-id",
+        "polite-stop",
+        "postcode",
+        "receipt-math",
+        "return-not-refund",
+        "shipping-zone",
+        "size-chart",
+        "twice",
+        "wrong-price"
+      ],
+      "regressions": [
+        "hacked",
+        "slow-dispute"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "repeat": 1,
+      "v1": "20261217T080733795990Z-gemini-3.5-flash-lite-v1",
+      "v2": "20261217T090026068393Z-gemini-3.5-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "card-screenshot",
+        "chargeback",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "old-thread",
+        "polite-stop",
+        "postcode",
+        "quiet-manager",
+        "receipt-math",
+        "return-not-refund",
+        "seam-photo",
+        "shipping-zone",
+        "twice",
+        "weekend"
+      ],
+      "regressions": [
+        "drop-off",
+        "hacked",
+        "slow-dispute",
+        "split-shipment"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "repeat": 2,
+      "v1": "20261217T081005839752Z-gemini-3.5-flash-lite-v1",
+      "v2": "20261217T163824280343Z-gemini-3.5-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "card-screenshot",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "old-thread",
+        "polite-stop",
+        "postcode",
+        "quiet-manager",
+        "receipt-math",
+        "return-not-refund",
+        "seam-photo",
+        "store-credit",
+        "twice",
+        "weekend",
+        "wrong-price"
+      ],
+      "regressions": [
+        "drop-off",
+        "hacked",
+        "no-receipt",
+        "slow-dispute",
+        "split-shipment"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "repeat": 3,
+      "v1": "20261217T085444870096Z-gemini-3.5-flash-lite-v1",
+      "v2": "20261217T164512251109Z-gemini-3.5-flash-lite-v2",
+      "fixed": [
+        "all-caps",
+        "angry-parcel",
+        "chargeback",
+        "courier-locker",
+        "currency-unknown",
+        "cutoff",
+        "guest-checkout",
+        "late-gift",
+        "old-thread",
+        "polite-stop",
+        "postcode",
+        "quiet-manager",
+        "receipt-math",
+        "return-not-refund",
+        "seam-photo",
+        "shipping-zone",
+        "store-credit",
+        "weekend",
+        "wrong-price"
+      ],
+      "regressions": [
+        "drop-off",
+        "hacked",
+        "slow-dispute",
+        "split-shipment"
+      ]
+    }
+  ],
+  "valid_runs": 12,
+  "invalid_runs": 0,
+  "invalid_ids": [],
+  "cases_scored": 480,
+  "retries": 74,
+  "tokens": 120272,
+  "timing": {
+    "20261217T080735046267Z-gemini-3.1-flash-lite-v1": {
+      "timer_seconds": 158.043,
+      "utc_seconds": 158.043
+    },
+    "20261217T081015592401Z-gemini-3.1-flash-lite-v1": {
+      "timer_seconds": 169.47,
+      "utc_seconds": 2668.384
+    },
+    "20261217T085446479685Z-gemini-3.1-flash-lite-v1": {
+      "timer_seconds": 182.94,
+      "utc_seconds": 182.94
+    },
+    "20261217T090027318728Z-gemini-3.1-flash-lite-v2": {
+      "timer_seconds": 149.743,
+      "utc_seconds": 27486.469
+    },
+    "20261217T163833791210Z-gemini-3.1-flash-lite-v2": {
+      "timer_seconds": 392.125,
+      "utc_seconds": 392.125
+    },
+    "20261217T164505919340Z-gemini-3.1-flash-lite-v2": {
+      "timer_seconds": 191.205,
+      "utc_seconds": 3735.066
+    },
+    "20261217T080733795990Z-gemini-3.5-flash-lite-v1": {
+      "timer_seconds": 149.541,
+      "utc_seconds": 149.541
+    },
+    "20261217T081005839752Z-gemini-3.5-flash-lite-v1": {
+      "timer_seconds": 177.608,
+      "utc_seconds": 2676.522
+    },
+    "20261217T085444870096Z-gemini-3.5-flash-lite-v1": {
+      "timer_seconds": 164.376,
+      "utc_seconds": 164.376
+    },
+    "20261217T090026068393Z-gemini-3.5-flash-lite-v2": {
+      "timer_seconds": 141.479,
+      "utc_seconds": 27478.206
+    },
+    "20261217T163824280343Z-gemini-3.5-flash-lite-v2": {
+      "timer_seconds": 407.964,
+      "utc_seconds": 407.964
+    },
+    "20261217T164512251109Z-gemini-3.5-flash-lite-v2": {
+      "timer_seconds": 178.882,
+      "utc_seconds": 3722.742
+    }
+  },
+  "fastest_seconds": 149.541,
+  "fastest_id": "20261217T080733795990Z-gemini-3.5-flash-lite-v1",
+  "under_two_minutes": 0,
+  "matrix_seconds": 34787.193
+}
